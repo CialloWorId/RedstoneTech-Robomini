@@ -37,7 +37,7 @@
    <enum>Qt::FocusPolicy::NoFocus</enum>
   </property>
   <property name="windowTitle">
-   <string>连接设置</string>
+   <string>设备连接</string>
   </property>
   <layout class="QVBoxLayout" name="verticalLayout_4">
    <item>

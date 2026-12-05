@@ -20,6 +20,7 @@ public:
 
 private slots:
     void on_btn_Connect_clicked();
+    void on_btn_Log_clicked();
 
 private:
     Ui::mainWidget *ui;
