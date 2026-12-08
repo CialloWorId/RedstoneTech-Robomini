@@ -1,0 +1,12 @@
+<RCC>
+    <qresource prefix="/folder">
+        <file>res/sound/click.wav</file>
+        <file>res/background/sunken.png</file>
+        <file>res/background/button.png</file>
+        <file>res/background/button_hover.png</file>
+        <file>res/font/unifont-16.0.04.ttf</file>
+        <file>res/background/raised.png</file>
+        <file>res/background/window.png</file>
+        <file>res/background/groove.png</file>
+    </qresource>
+</RCC>

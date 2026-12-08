@@ -88,7 +88,7 @@
            <widget class="QLineEdit" name="lineEdit_PortMainCtrl"/>
           </item>
           <item>
-           <widget class="QPushButton" name="btn_CleanMainCtrl">
+           <widget class="MCButton" name="btn_CleanMainCtrl">
             <property name="text">
              <string>清空</string>
             </property>
@@ -194,7 +194,7 @@ QProgressBar::chunk {
            <widget class="QLineEdit" name="lineEdit_PortEndCAM"/>
           </item>
           <item>
-           <widget class="QPushButton" name="btn_CleanEndCAM">
+           <widget class="MCButton" name="btn_CleanEndCAM">
             <property name="text">
              <string>清空</string>
             </property>
@@ -300,7 +300,7 @@ QProgressBar::chunk {
            <widget class="QLineEdit" name="lineEdit_PortFrontCAM"/>
           </item>
           <item>
-           <widget class="QPushButton" name="btn_CleanFrontCAM">
+           <widget class="MCButton" name="btn_CleanFrontCAM">
             <property name="text">
              <string>清空</string>
             </property>
@@ -361,14 +361,14 @@ QProgressBar::chunk {
    <item>
     <layout class="QHBoxLayout" name="horizontalLayout_7">
      <item>
-      <widget class="QPushButton" name="btn_save">
+      <widget class="MCButton" name="btn_save">
        <property name="text">
         <string>保存</string>
        </property>
       </widget>
      </item>
      <item>
-      <widget class="QPushButton" name="btn_connect">
+      <widget class="MCButton" name="btn_connect">
        <property name="text">
         <string>连接</string>
        </property>
@@ -378,6 +378,13 @@ QProgressBar::chunk {
    </item>
   </layout>
  </widget>
+ <customwidgets>
+  <customwidget>
+   <class>MCButton</class>
+   <extends>QPushButton</extends>
+   <header location="global">MCButton.h</header>
+  </customwidget>
+ </customwidgets>
  <resources/>
  <connections/>
 </ui>

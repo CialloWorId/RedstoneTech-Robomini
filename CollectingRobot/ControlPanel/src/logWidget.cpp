@@ -1,5 +1,4 @@
 #include "logWidget.h"
-#include <QDateTime>
 
 logWidget* logWidget::widgetInstance = nullptr;
 
@@ -19,11 +18,30 @@ logStream& logStream::operator<<(const QString &str)
     return *this;
 }
 
+logStream& logStream::operator<<(const QChar ch)
+{
+    this->message += ch;
+    return *this;
+}
+
+logStream& logStream::operator<<(const int number)
+{
+    this->message += QString::number(number);
+    return *this;
+}
+
+logStream& logStream::operator<<(const double number)
+{
+    this->message += QString::number(number, 'f', 3);
+    return *this;
+}
+
 logWidget::logWidget(QWidget *parent): QWidget(parent)
 {
     plainTextEdit = new QPlainTextEdit(this);
     plainTextEdit->setReadOnly(true);
     plainTextEdit->setMaximumBlockCount(5000);
+    plainTextEdit->setStyleSheet("QPlainTextEdit { font-size: 12pt; }");
 
     totalLayout = new QHBoxLayout(this);
     totalLayout->addWidget(plainTextEdit);
@@ -56,29 +74,34 @@ logWidget* logWidget::getInstance()
 void logWidget::log(QString message, logLevel level)
 {
     QString logText;
+    QTextCharFormat logFormat;
 
     QString timeStamp = QDateTime::currentDateTime().toString("hh:mm:ss.zzz");
-    logText += '[' + timeStamp + ']';
+    logText += '[' + timeStamp + ']' + ' ';
 
     switch (level)
     {
     case DEBUG:
         logText += "[Debug] >> ";
+        logFormat.setForeground(Qt::blue);
         break;
     case INFO:
         logText += "[Info] >> ";
+        logFormat.setForeground(Qt::black);
         break;
     case WARN:
         logText += "[Warn] >> ";
+        logFormat.setForeground(Qt::darkYellow);
         break;
     case ERROR:
         logText += "[Error] >> ";
+        logFormat.setForeground(Qt::red);
         break;
     }
 
     logText += message;
 
-    emit widgetInstance->appendLog(logText);
+    emit widgetInstance->appendLog(logText, logFormat);
 }
 
 logStream logWidget::log(enum logLevel level)
@@ -86,8 +109,14 @@ logStream logWidget::log(enum logLevel level)
     return logStream(level);
 }
 
-void logWidget::refreshLog(const QString &logText)
+void logWidget::refreshLog(const QString &logText, const QTextCharFormat &logFormat)
 {
-    plainTextEdit->appendPlainText(logText);
-    plainTextEdit->textCursor().movePosition(QTextCursor::End);
+    QTextCursor cursor = plainTextEdit->textCursor();
+    if (!plainTextEdit->document()->isEmpty())
+    {
+        cursor.insertBlock();
+    }
+    cursor.setCharFormat(logFormat);
+    cursor.insertText(logText);
+    plainTextEdit->setTextCursor(cursor);
 }

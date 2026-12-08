@@ -4,21 +4,28 @@
 #include <QWidget>
 #include <QPlainTextEdit>
 #include <QHBoxLayout>
+#include <QDateTime>
 
 enum logLevel
 {
     DEBUG, INFO, WARN, ERROR
 };
 
-class logStream: QObject
+class logWidget;
+
+class logStream
 {
-    Q_OBJECT
+    friend class logWidget;
+
 public:
-    explicit logStream(enum logLevel level);
     ~logStream();
     logStream& operator<<(const QString &str);
+    logStream& operator<<(const QChar ch);
+    logStream& operator<<(const int number);
+    logStream& operator<<(const double number);
 
 private:
+    explicit logStream(enum logLevel level);
     enum logLevel level;
     QString message;
 };
@@ -38,10 +45,10 @@ public:
     static logStream log(enum logLevel level = INFO);
 
 signals:
-    void appendLog(const QString &logText);
+    void appendLog(const QString &logText, const QTextCharFormat &logFormat);
 
 public slots:
-    void refreshLog(const QString &logText);
+    void refreshLog(const QString &logText, const QTextCharFormat &logFormat);
 };
 
 #endif // LOGWIDGET_H

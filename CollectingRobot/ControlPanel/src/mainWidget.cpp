@@ -8,7 +8,6 @@ mainWidget::mainWidget(QWidget *parent)
 {
     ui->setupUi(this);
     subWidgetConnect = new connectWidget(this);
-    logWidget::getInstance();
 }
 
 mainWidget::~mainWidget()
