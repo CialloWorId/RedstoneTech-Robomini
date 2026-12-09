@@ -11,10 +11,14 @@ qt_add_executable(CollectingRobotControlPanel
     src/main.cpp
     widgets/clickSoundFilter.h widgets/clickSoundFilter.cpp
     widgets/MCButton.h widgets/MCButton.cpp
+    widgets/MCLabel.h widgets/MCLabel.cpp
+    widgets/MCSlider.h widgets/MCSlider.cpp
     ui/mainWidget.ui include/mainWidget.h src/mainWidget.cpp
     ui/connectWidget.ui include/connectWidget.h src/connectWidget.cpp
     include/logWidget.h src/logWidget.cpp
     res.qrc
+    widgets/MCTabWidget.h widgets/MCTabWidget.cpp
+
 )
 
 target_include_directories(CollectingRobotControlPanel

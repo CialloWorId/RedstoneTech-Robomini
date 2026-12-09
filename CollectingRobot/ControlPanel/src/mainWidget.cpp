@@ -8,6 +8,12 @@ mainWidget::mainWidget(QWidget *parent)
 {
     ui->setupUi(this);
     subWidgetConnect = new connectWidget(this);
+
+    ui->slider_SpeedGear->setText("速度挡位: 停");
+    ui->slider_AngleBase->setText("底座目标角: 0°");
+    ui->slider_AngleJoint1->setText("关节1目标角: 0°");
+    ui->slider_AngleJoint2->setText("关节2目标角: 0°");
+    ui->slider_AngleJoint3->setText("关节3目标角: 0°");
 }
 
 mainWidget::~mainWidget()

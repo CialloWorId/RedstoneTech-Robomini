@@ -6,8 +6,8 @@
    <rect>
     <x>0</x>
     <y>0</y>
-    <width>450</width>
-    <height>600</height>
+    <width>300</width>
+    <height>400</height>
    </rect>
   </property>
   <property name="sizePolicy">
@@ -18,14 +18,14 @@
   </property>
   <property name="minimumSize">
    <size>
-    <width>450</width>
-    <height>600</height>
+    <width>300</width>
+    <height>400</height>
    </size>
   </property>
   <property name="maximumSize">
    <size>
-    <width>450</width>
-    <height>600</height>
+    <width>300</width>
+    <height>400</height>
    </size>
   </property>
   <property name="font">
@@ -98,51 +98,6 @@
         </item>
        </layout>
       </item>
-      <item>
-       <layout class="QHBoxLayout" name="horizontalLayout_6">
-        <item>
-         <widget class="QProgressBar" name="progBar_MainCtrl">
-          <property name="styleSheet">
-           <string notr="true">QProgressBar {
-    border: 1px solid #b5b5b5;    /* 灰色边框，强制覆盖Win11原生细条渲染 */
-    border-radius: 0px;           /* 直角矩形外观 */
-    background-color: #f0f0f0;    /* 未完成部分的浅灰底色 */
-    min-height: 24px;             /* 固定高度，让进度条变粗 */
-    max-height: 24px;
-    text-align: center;           /* 强制文字居中 */
-    color: #333333;               /* 文字颜色设为深灰，避免看不清 */
-    font-size: 13px;              /* 字体大小 */
-}
-
-QProgressBar::chunk {
-    background-color: #00b050;    /* 进度块的颜色（经典绿） */
-    width: 1px;                   /* 修复部分渲染引擎下的分段闪烁瑕疵 */
-}</string>
-          </property>
-          <property name="value">
-           <number>0</number>
-          </property>
-          <property name="textVisible">
-           <bool>false</bool>
-          </property>
-         </widget>
-        </item>
-        <item>
-         <widget class="QLabel" name="label_Status3">
-          <property name="text">
-           <string>状态:</string>
-          </property>
-         </widget>
-        </item>
-        <item>
-         <widget class="QLabel" name="label_StatusMainCtrl">
-          <property name="text">
-           <string>未连接</string>
-          </property>
-         </widget>
-        </item>
-       </layout>
-      </item>
      </layout>
     </widget>
    </item>
@@ -204,51 +159,6 @@ QProgressBar::chunk {
         </item>
        </layout>
       </item>
-      <item>
-       <layout class="QHBoxLayout" name="horizontalLayout_5">
-        <item>
-         <widget class="QProgressBar" name="progBar_EndCAM">
-          <property name="styleSheet">
-           <string notr="true">QProgressBar {
-    border: 1px solid #b5b5b5;    /* 灰色边框，强制覆盖Win11原生细条渲染 */
-    border-radius: 0px;           /* 直角矩形外观 */
-    background-color: #f0f0f0;    /* 未完成部分的浅灰底色 */
-    min-height: 24px;             /* 固定高度，让进度条变粗 */
-    max-height: 24px;
-    text-align: center;           /* 强制文字居中 */
-    color: #333333;               /* 文字颜色设为深灰，避免看不清 */
-    font-size: 13px;              /* 字体大小 */
-}
-
-QProgressBar::chunk {
-    background-color: #00b050;    /* 进度块的颜色（经典绿） */
-    width: 1px;                   /* 修复部分渲染引擎下的分段闪烁瑕疵 */
-}</string>
-          </property>
-          <property name="value">
-           <number>0</number>
-          </property>
-          <property name="textVisible">
-           <bool>false</bool>
-          </property>
-         </widget>
-        </item>
-        <item>
-         <widget class="QLabel" name="label_Status1">
-          <property name="text">
-           <string>状态:</string>
-          </property>
-         </widget>
-        </item>
-        <item>
-         <widget class="QLabel" name="label_StatusEndCAM">
-          <property name="text">
-           <string>未连接</string>
-          </property>
-         </widget>
-        </item>
-       </layout>
-      </item>
      </layout>
     </widget>
    </item>
@@ -307,51 +217,6 @@ QProgressBar::chunk {
            </widget>
           </item>
          </layout>
-        </item>
-       </layout>
-      </item>
-      <item>
-       <layout class="QHBoxLayout" name="horizontalLayout_4">
-        <item>
-         <widget class="QProgressBar" name="progBar_FrontCAM">
-          <property name="styleSheet">
-           <string notr="true">QProgressBar {
-    border: 1px solid #b5b5b5;    /* 灰色边框，强制覆盖Win11原生细条渲染 */
-    border-radius: 0px;           /* 直角矩形外观 */
-    background-color: #f0f0f0;    /* 未完成部分的浅灰底色 */
-    min-height: 24px;             /* 固定高度，让进度条变粗 */
-    max-height: 24px;
-    text-align: center;           /* 强制文字居中 */
-    color: #333333;               /* 文字颜色设为深灰，避免看不清 */
-    font-size: 13px;              /* 字体大小 */
-}
-
-QProgressBar::chunk {
-    background-color: #00b050;    /* 进度块的颜色（经典绿） */
-    width: 1px;                   /* 修复部分渲染引擎下的分段闪烁瑕疵 */
-}</string>
-          </property>
-          <property name="value">
-           <number>0</number>
-          </property>
-          <property name="textVisible">
-           <bool>false</bool>
-          </property>
-         </widget>
-        </item>
-        <item>
-         <widget class="QLabel" name="label_Status2">
-          <property name="text">
-           <string>状态:</string>
-          </property>
-         </widget>
-        </item>
-        <item>
-         <widget class="QLabel" name="label_StatusFrontCAM">
-          <property name="text">
-           <string>未连接</string>
-          </property>
-         </widget>
         </item>
        </layout>
       </item>

@@ -23,9 +23,7 @@ void loadFont(enum logLevel &resultLevel, QString &resultMessage)
     QString family = families.first();
     resultLevel = INFO;
     resultMessage = "已加载字体族: " + family;
-    QFont myFont;
-    myFont.setFamily(family);
-    QApplication::setFont(myFont);
+    QApplication::setFont(QFont(family, 12));
 }
 
 int main(int argc, char *argv[])
