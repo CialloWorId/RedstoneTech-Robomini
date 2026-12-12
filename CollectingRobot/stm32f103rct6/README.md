@@ -18,8 +18,6 @@
 | `servo_c8t6/` | 舵机 + 串口固件（中期任务 2、3），Keil 工程 `MDK-ARM/servo_c8t6.uvprojx` |
 | `servo_c8t6_full/` | 集成固件（底盘 + 舵机 + 编码器 + iBUS + 步进） |
 | `servo_c8t6_motor_test/` | 四路电机 PWM 方向测试固件，烧 `motor_test.hex` |
-| `esp32/01_uart_test/` | ESP32 串口链路测试（Arduino） |
-| `esp32/02_web_control/` | ESP32 网页控制（AP: `MechaCar` / `12345678`，http://192.168.4.1） |
 | `docs/` | 接线表、CubeMX 配置、通信协议 v1.1 |
 
 ## 3. 硬件清单
