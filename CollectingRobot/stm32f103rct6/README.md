@@ -78,10 +78,14 @@ STM32_Programmer_CLI.exe -c port=SWD freq=900 mode=normal -w servo_c8t6.hex -v -
 - [ ] 底盘四电机（驱动板待到货）
 - [ ] 编码器测速
 - [ ] ESP32 网页整车控制
-- [ ] 演示视频链接（待补）
+- [x] 演示视频：[B 站 BV194yNzNE9H](https://www.bilibili.com/video/BV194yNzNE9H/)
 
 ## 8. 勘误记录
 
 1. 自制舵机板 I2C 无外部上拉：STM32F1 的 AF_OD 引脚不支持内部上拉，需在 SCL/SDA 各加 4.7 kΩ 上拉到 3.3 V（已补，扫描到 0x40）。
 2. 舵机板保险丝 F1 焊盘一度开路，导致 6 V 轨无输出；重焊后 U4 实测 6.2 V。
 3. 本板 U4/U5/U8/U9 实际对应 PCA9685 CH0–CH3，固件 `k_servo_ch = {0,1,2,3}`（指南中 CH2/3/6/7 不适用本板）。
+
+## 9. 演示视频
+
+- B 站：https://www.bilibili.com/video/BV194yNzNE9H/
