@@ -1,0 +1,27 @@
+<?xml version="1.0"?>
+<?xml-model href="http://download.ros.org/schema/package_format3.xsd" schematypens="http://www.w3.org/2001/XMLSchema"?>
+<package format="3">
+  <name>robomini_vision_cpp</name>
+  <version>1.0.0</version>
+  <description>
+    ROBOMINI 机甲杯自瞄视觉（C++/OpenCV 版）：能量机关靶板识别与灯态判别（任务1）、
+    相机实时显示与标注（任务2）、靶板位姿解算与云台转角解算（任务3）、
+    速度前馈与提前量（任务4）。
+  </description>
+  <maintainer email="team@robomini.local">ROBOMINI Algorithm Team</maintainer>
+  <license>MIT</license>
+
+  <buildtool_depend>ament_cmake</buildtool_depend>
+
+  <depend>rclcpp</depend>
+  <depend>sensor_msgs</depend>
+  <depend>std_msgs</depend>
+  <depend>builtin_interfaces</depend>
+  <depend>robomini_interfaces</depend>
+
+  <test_depend>ament_cmake_gtest</test_depend>
+
+  <export>
+    <build_type>ament_cmake</build_type>
+  </export>
+</package>

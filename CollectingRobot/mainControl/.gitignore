@@ -1,0 +1,43 @@
+# ===== EIDE =====
+/.eide*
+/.cmsis/
+/.pack/
+/*.code-workspace
+*.ept
+*.eide-template
+.clang-format
+
+# ===== Keil MDK-ARM build output =====
+/MDK-ARM/**/*.o
+/MDK-ARM/**/*.crf
+/MDK-ARM/**/*.d
+/MDK-ARM/**/*.axf
+/MDK-ARM/**/*.elf
+/MDK-ARM/**/*.hex
+/MDK-ARM/**/*.bin
+/MDK-ARM/**/*.map
+/MDK-ARM/**/*.lst
+/MDK-ARM/**/*.lnp
+/MDK-ARM/**/*.dep
+/MDK-ARM/**/*.sct
+/MDK-ARM/**/*.htm
+/MDK-ARM/**/*.build_log.*
+/MDK-ARM/**/*.uvguix
+/MDK-ARM/**/*.uvguix.*
+/MDK-ARM/**/*.scvd
+/MDK-ARM/**/*.bak
+/MDK-ARM/**/*.iex
+/MDK-ARM/**/*.__i
+/MDK-ARM/RTE/
+/MDK-ARM/JLinkLog.txt
+/MDK-ARM/JLinkSettings.ini
+
+# ===== project out =====
+/build/
+/bin/
+/obj/
+/out/
+
+# ===== editor =====
+/.vscode/
+/.settings/
