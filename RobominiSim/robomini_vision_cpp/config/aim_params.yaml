@@ -1,0 +1,76 @@
+# robomini_vision_cpp 参数（改这里，别改代码里的缺省值）
+#
+# 坐标与几何约定见 include/robomini_vision_cpp/geometry.hpp 顶部注释；
+# 下面相机/装配的缺省值直接取自 robomini_sim 的 SDF，仿真里不用改。
+
+# ---------------------------------------------------------------- 顶层开关
+control_mode_default: 1     # 0 不动 / 1 对准不开火 / 2 对准并开火（先用 1 验证，再切 2）
+fire_tolerance: 0.012       # rad，命令角与实际角差在此之内才允许开火（约 0.7°）
+fire_confirm_frames: 3      # 连续满足容差的帧数，防止抖动着开火
+fire_shots: 1               # 每个靶最多连发几发（<=0 = 对准就一直打；计分发球建议 1~2）
+fire_rearm_angle: 0.05      # 瞄准角跳变超过该值视为换靶，重新授权开火（rad）
+publish_debug_image: true
+
+camera:
+  use_camera_info: true     # 用 /camera/camera_info 覆盖下面的内参
+  width: 1280
+  height: 720
+  hfov_deg: 60.0
+  fx: 1108.51
+  fy: 1108.51
+  cx: 640.0
+  cy: 360.0
+  dist: [0.0, 0.0, 0.0, 0.0, 0.0]
+
+mount:
+  cam_pos: [0.0, 0.036, 0.075]      # 相机光心在 pitch_link 的位置（SDF）
+  muzzle_pos: [0.0, 0.095, 0.0]     # 枪口在 pitch_link 的位置（muzzle_link）
+  yaw_bias: 0.0                     # 打点校准：整体偏左/右时微调（rad）
+  pitch_bias: 0.0                   # 打点校准：整体偏高/低时微调（rad）
+  yaw_limit: 1.570796
+  pitch_min: -0.174533
+  pitch_max: 0.785398
+
+target:
+  bar_half_diag: 0.0475     # 4 根灯条中心到靶心距离（SDF 实测）
+  plate_size: 0.195         # 靶板边长 m
+
+detect:
+  team: blue                # 控制方阵营：blue / red
+  hue_blue: [95, 135]
+  hue_red_a: [0, 12]
+  hue_red_b: [168, 180]
+  sat_min: 90
+  val_min: 70
+  min_area: 18
+  max_area: 12000
+  morph_kernel: 3
+  cluster_scale: 3.2
+  cluster_floor_px: 26.0
+  accept_counts: [2, 4]     # 4=待激活  2=已激活
+  square_rtol: 0.35
+  min_cluster_area: 40
+
+solve:
+  max_reproj_err: 4.0
+  lock_frames: 3
+  lost_frames: 8
+  angle_lpf_tau: 0.02
+  rate_window: 0.12
+  latency_s: 0.09           # 曝光+传输+解算+云台响应；打不中先调这个
+  lead_enable: true
+  max_rate: 8.0
+
+ballistic:
+  gravity: 9.81
+  bullet_speed: 12.0        # 会被 GimbalToVision.bullet_speed 覆盖
+  drag_k: 0.0               # 0=真空解析解；乒乓球阻力建议 0.25~0.5（需实测标定）
+  max_range: 8.0
+
+search:
+  enable: true
+  lost_frames_to_search: 10   # 连续多少帧没检出待激活靶后开始搜索（10 Hz 下约 1 s）
+  pitch: 0.22                 # 搜索时的俯仰角（rad）：对准圆环中心，保证 5 靶都进画面
+  yaw_center: 0.0             # 搜索摆动中心（rad）
+  yaw_amplitude: 0.55         # 摆动幅度（rad，约 ±31°）
+  period_s: 3.0               # 来回一个周期（s）
