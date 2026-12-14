@@ -1,0 +1,36 @@
+（自动识别 side = blue；可显式传入 bash chain_check.sh red）
+================ ① 频率 ================
+  /camera/image_raw : 13.647 Hz   (期望 ~60；低于 15 说明渲染跟不上)
+  /clock            : 1000.090 Hz   (Gazebo 每物理步发一次，~1000 Hz 属正常，不是 60)
+  /gimbal_to_vision : 99.929 Hz   (期望 ~100；无数据=launcher_node 没起)
+  ✅ /clock 正常（物理步进 ~0.99991 ms，无头仿真常见 ~1000 Hz）
+  ⚠️ 相机帧率过低：无头 CPU 渲染 1280x720 常见瓶颈；可试 render_backend:=gpu，或用 gui:=false 的纯无头模式
+================ ② 指令模式分布 ================
+  采样 20 条：mode=0 有 0 条, mode=1 有 10 条, mode=2 有 0 条
+  ✅ 有正常指令（mode 0 偶发属于保护动作，看终端 B 的 WARN 日志判断原因）
+================ ③ 闭环：指令 vs 实测 ================
+  指令 yaw=0.17436525558804297 pitch=0.31901196003847826
+  实测 yaw=0.174316 pitch=0.318551
+  Δyaw=0.0000 rad (0.00°)  Δpitch=0.0005 rad (0.03°)
+  ✅ 闭环收敛（任务 3 达成）
+================ ④ 裁判状态 ================
+  target_states = [ 解析失败]   (0=off 1=pending 2=active)
+
+================ ⑤ 节点与关键话题 ================
+  /launcher_node
+  /robomini_auto_aim
+  /robomini_debug_view
+  /ros_gz_bridge
+  /rune_referee
+  ✅ 存在 /camera/image_raw
+  ✅ 存在 /camera/camera_info
+  ✅ 存在 /gimbal_to_vision
+  ✅ 存在 /vision_to_gimbal
+  ✅ 存在 /rune/blue/state
+  ✅ 存在 /launcher/blue/state
+  ✅ 存在 /launcher/blue/gimbal
+
+  ── gz 系统插件（缺它就没有 /rune/*、/launcher/* 逻辑）──
+  ✅ 插件已安装：/home/xch/robomini_sim/gz_plugins/install/lib/librobomini_sim_system.so
+
+提示：mode=0 的原因看终端 B 日志（新版会打印 '指令切到 mode=0：...'）

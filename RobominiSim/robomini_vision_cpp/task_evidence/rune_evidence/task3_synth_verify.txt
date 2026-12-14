@@ -1,0 +1,16 @@
+[PASS] 检测：亮着的 4 个靶板全部检出（off 不误检） — 实际 4 个簇
+[PASS] 灯态：pending 恰好 1 个 — pending=1
+[PASS] 灯态：active 恰好 3 个 — active=3
+[PASS] 检测：待激活靶中心像素误差 < 2 px — 0.17 px
+[PASS] PnP：解算成功 — dist=3.0318 m, 重投影 0.0894 px
+[PASS] 解算：yaw 误差 < 0.3° — Δ=0.008°
+[PASS] 解算：pitch 误差 < 0.3° — Δ=0.037°
+[PASS] 解算：距离误差 < 4 cm（共面四点的深度精度上限） — Δ=2.17 cm（灵敏度 0.17 m/px）
+[PASS] 弹道：按解算角度发射，脱靶 < 5 mm — 最近点 2.23 mm
+[PASS] 流水线：lock 成功并给出 mode=1 — mode=1 
+[PASS] 灯态：只有 active 时不会误报 pending — plates=5
+[PASS] 检测：空画面零误检
+[PASS] 跟踪：角速度估计跟随真值 — yaw +0.241 vs 真值 +0.243, pitch -0.027 vs +0.003 rad/s
+[PASS] 跟踪：提前量命中 t+latency 的真值 — 偏差 0.231°（latency=90 ms）
+
+✅ 全部通过

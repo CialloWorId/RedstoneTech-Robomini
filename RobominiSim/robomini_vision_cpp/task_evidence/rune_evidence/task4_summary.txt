@@ -1,0 +1,8 @@
+=== 任务 4 汇总 ===
+命中事件 14 次（有效 14），总分 550，扣分 0，发球 15
+各模式命中数: fixed=5 random_fixed=5 small=4 big=0
+  stage 0,fixed,0,150,150,5,5,19.2277
+  stage 1,random_fixed,150,350,200,5,5,5.39335
+  stage 2,small,350,550,200,4,4,23.7715
+
+CSV: /home/xch/rune_evidence/task4_hits.csv  /home/xch/rune_evidence/task4_stages.csv

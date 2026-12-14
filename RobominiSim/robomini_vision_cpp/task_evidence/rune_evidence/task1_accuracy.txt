@@ -1,0 +1,20 @@
+=== 识别准确率验收 ===
+目标帧数 200，合格线 一致率 >= 90%
+（逐帧比对：我们识别的 pending/active 数量 vs 裁判真值）
+
+帧   1: 我们 pending=1 active=0 | 真值 pending=1 active=0  ✓
+帧  21: 我们 pending=1 active=0 | 真值 pending=1 active=0  ✓
+帧  41: 我们 pending=1 active=0 | 真值 pending=1 active=0  ✓
+帧  61: 我们 pending=1 active=0 | 真值 pending=1 active=0  ✓
+帧  81: 我们 pending=1 active=0 | 真值 pending=1 active=0  ✓
+帧 101: 我们 pending=1 active=0 | 真值 pending=1 active=0  ✓
+帧 121: 我们 pending=1 active=0 | 真值 pending=1 active=0  ✓
+帧 141: 我们 pending=1 active=0 | 真值 pending=1 active=0  ✓
+帧 161: 我们 pending=1 active=0 | 真值 pending=1 active=0  ✓
+帧 181: 我们 pending=1 active=0 | 真值 pending=1 active=0  ✓
+
+=== 总结（200 帧，stage=0）===
+  pending 数量一致率: 100.0%（200/200）
+  active  数量一致率: 100.0%（200/200）
+
+✅ 任务 1 识别验收通过（两项均 >= 90%）

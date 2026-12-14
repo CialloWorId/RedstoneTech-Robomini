@@ -1,0 +1,4 @@
+stage,stage_name,score_start,score_end,score_gain,hits,valid_hits,duration_s
+0,fixed,0,150,150,5,5,19.2277
+1,random_fixed,150,350,200,5,5,5.39335
+2,small,350,550,200,4,4,23.7715

@@ -1,0 +1,13 @@
+期望 10 条，实际 10 条（容差 1e-6）
+[PASS] cv_to_pitch(0.05,-0.02,3.0)          最大偏差 0.00e+00
+[PASS] pitch2world(0.3,3.0,0.2|yaw0.1,p0.25) 最大偏差 0.00e+00
+[PASS] world2pitch(0.3,3.0,1.05|yaw0,p0.2286) 最大偏差 0.00e+00
+[PASS] ballistic(3.0,0.7,v12)               最大偏差 0.00e+00
+[PASS] ballistic(5.0,-0.2,v12)              最大偏差 0.00e+00
+[PASS] solve_aim1_yaw_pitch_dist            最大偏差 0.00e+00
+[PASS] solve_aim2_yaw_pitch_dist            最大偏差 0.00e+00
+[PASS] drag_k15_d4.0_h0.5_v12               最大偏差 0.00e+00
+[PASS] drag_k30_d4.0_h0.2_v12               最大偏差 0.00e+00
+[PASS] drag_k30_d4.0_h0.5_v12_infeasible    最大偏差 0.00e+00
+
+✅ 数学与已验证的 Python 实现完全一致（坐标系/弹道/转角解算）

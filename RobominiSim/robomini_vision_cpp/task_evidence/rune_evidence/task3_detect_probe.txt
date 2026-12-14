@@ -1,0 +1,194 @@
+=== 检测探针 ===
+team=blue control_mode_default=1 fire_tol=0.0120 fire_shots=1 fire_rearm=0.0500
+camera fx=1108.51 fy=1108.51 cx=640.0 cy=360.0 (1280x720) use_camera_info=1
+mount cam=(0.000,0.036,0.075) muzzle=(0.000,0.095,0.000) bias=(0.0000,0.0000)
+target bar_half_diag=0.0475 plate=0.195
+detect hue=[95,135] sat=90 val=70 area=[18,12000] cluster=3.20/26.0 rtol=0.35
+solve max_reproj=4.00 lock=3 lost=8 latency=0.090 lead=1 max_rate=8.00
+ballistic g=9.81 v=12.00 drag_k=0.000 max_range=8.00
+search enable=1 lost=10 pitch=0.220 yaw=0.000±0.550 period=3.0s
+team=blue  阈值: hue_blue=[95,135] sat>=90 val>=70 area=[18,12000] accept=[2,4]
+
+[帧 1] 640x360  掩膜像素=298  blob=4  簇=1  接受靶板=1
+    blob 面积: 62(6x12) 58(12x6) 58(6x12) 57(12x6) 
+    簇大小: 4    (只接受 [2,4] 根)
+    靶板: pending  灯条=4  中心=(320.0,235.4)  面积=236  共圆rtol=0.009
+    [对照] 未收到 /rune/state（仿真侧裁判节点没起？）
+    ✅ pending 靶 PnP 成功: 距离 4.086 m, 重投影 0.085 px
+
+[帧 2] 640x360  掩膜像素=298  blob=4  簇=1  接受靶板=1
+    blob 面积: 62(6x12) 58(12x6) 58(6x12) 57(12x6) 
+    簇大小: 4    (只接受 [2,4] 根)
+    靶板: pending  灯条=4  中心=(320.0,235.4)  面积=236  共圆rtol=0.009
+    [对照] stage=0 score=0 targets=off off off off pending 
+    [对照] pending 靶 index=4 极角 166.5°（X-Z 平面）→ 该靶应位于画面内（识别已找到）
+    ✅ pending 靶 PnP 成功: 距离 4.086 m, 重投影 0.085 px
+
+[帧 3] 640x360  掩膜像素=298  blob=4  簇=1  接受靶板=1
+    blob 面积: 62(6x12) 58(12x6) 58(6x12) 57(12x6) 
+    簇大小: 4    (只接受 [2,4] 根)
+    靶板: pending  灯条=4  中心=(320.0,235.4)  面积=236  共圆rtol=0.009
+    [对照] stage=0 score=0 targets=off off off off pending 
+    [对照] pending 靶 index=4 极角 166.5°（X-Z 平面）→ 该靶应位于画面内（识别已找到）
+    ✅ pending 靶 PnP 成功: 距离 4.086 m, 重投影 0.085 px
+
+[帧 4] 640x360  掩膜像素=298  blob=4  簇=1  接受靶板=1
+    blob 面积: 62(6x12) 58(12x6) 58(6x12) 57(12x6) 
+    簇大小: 4    (只接受 [2,4] 根)
+    靶板: pending  灯条=4  中心=(320.0,235.4)  面积=236  共圆rtol=0.009
+    [对照] stage=0 score=0 targets=off off off off pending 
+    [对照] pending 靶 index=4 极角 166.5°（X-Z 平面）→ 该靶应位于画面内（识别已找到）
+    ✅ pending 靶 PnP 成功: 距离 4.086 m, 重投影 0.085 px
+
+[帧 5] 640x360  掩膜像素=298  blob=4  簇=1  接受靶板=1
+    blob 面积: 62(6x12) 58(12x6) 58(6x12) 57(12x6) 
+    簇大小: 4    (只接受 [2,4] 根)
+    靶板: pending  灯条=4  中心=(320.0,235.4)  面积=236  共圆rtol=0.009
+    [对照] stage=0 score=0 targets=off off off off pending 
+    [对照] pending 靶 index=4 极角 166.5°（X-Z 平面）→ 该靶应位于画面内（识别已找到）
+    ✅ pending 靶 PnP 成功: 距离 4.086 m, 重投影 0.085 px
+
+[帧 6] 640x360  掩膜像素=298  blob=4  簇=1  接受靶板=1
+    blob 面积: 62(6x12) 58(12x6) 58(6x12) 57(12x6) 
+    簇大小: 4    (只接受 [2,4] 根)
+    靶板: pending  灯条=4  中心=(320.0,235.4)  面积=236  共圆rtol=0.009
+    [对照] stage=0 score=0 targets=off off off off pending 
+    [对照] pending 靶 index=4 极角 166.5°（X-Z 平面）→ 该靶应位于画面内（识别已找到）
+    ✅ pending 靶 PnP 成功: 距离 4.086 m, 重投影 0.085 px
+
+[帧 7] 640x360  掩膜像素=298  blob=4  簇=1  接受靶板=1
+    blob 面积: 62(6x12) 58(12x6) 58(6x12) 57(12x6) 
+    簇大小: 4    (只接受 [2,4] 根)
+    靶板: pending  灯条=4  中心=(320.0,235.4)  面积=236  共圆rtol=0.009
+    [对照] stage=0 score=0 targets=off off off off pending 
+    [对照] pending 靶 index=4 极角 166.5°（X-Z 平面）→ 该靶应位于画面内（识别已找到）
+    ✅ pending 靶 PnP 成功: 距离 4.086 m, 重投影 0.085 px
+
+[帧 8] 640x360  掩膜像素=298  blob=4  簇=1  接受靶板=1
+    blob 面积: 62(6x12) 58(12x6) 58(6x12) 57(12x6) 
+    簇大小: 4    (只接受 [2,4] 根)
+    靶板: pending  灯条=4  中心=(320.0,235.4)  面积=236  共圆rtol=0.009
+    [对照] stage=0 score=0 targets=off off off off pending 
+    [对照] pending 靶 index=4 极角 166.5°（X-Z 平面）→ 该靶应位于画面内（识别已找到）
+    ✅ pending 靶 PnP 成功: 距离 4.086 m, 重投影 0.085 px
+
+[帧 9] 640x360  掩膜像素=298  blob=4  簇=1  接受靶板=1
+    blob 面积: 62(6x12) 58(12x6) 58(6x12) 57(12x6) 
+    簇大小: 4    (只接受 [2,4] 根)
+    靶板: pending  灯条=4  中心=(320.0,235.4)  面积=236  共圆rtol=0.009
+    [对照] stage=0 score=0 targets=off off off off pending 
+    [对照] pending 靶 index=4 极角 166.5°（X-Z 平面）→ 该靶应位于画面内（识别已找到）
+    ✅ pending 靶 PnP 成功: 距离 4.086 m, 重投影 0.085 px
+
+[帧 10] 640x360  掩膜像素=298  blob=4  簇=1  接受靶板=1
+    blob 面积: 62(6x12) 58(12x6) 58(6x12) 57(12x6) 
+    簇大小: 4    (只接受 [2,4] 根)
+    靶板: pending  灯条=4  中心=(320.0,235.4)  面积=236  共圆rtol=0.009
+    [对照] stage=0 score=0 targets=off off off off pending 
+    [对照] pending 靶 index=4 极角 166.5°（X-Z 平面）→ 该靶应位于画面内（识别已找到）
+    ✅ pending 靶 PnP 成功: 距离 4.086 m, 重投影 0.085 px
+
+[帧 11] 640x360  掩膜像素=298  blob=4  簇=1  接受靶板=1
+    blob 面积: 62(6x12) 58(12x6) 58(6x12) 57(12x6) 
+    簇大小: 4    (只接受 [2,4] 根)
+    靶板: pending  灯条=4  中心=(320.0,235.4)  面积=236  共圆rtol=0.009
+    [对照] stage=0 score=0 targets=off off off off pending 
+    [对照] pending 靶 index=4 极角 166.5°（X-Z 平面）→ 该靶应位于画面内（识别已找到）
+    ✅ pending 靶 PnP 成功: 距离 4.086 m, 重投影 0.085 px
+
+[帧 12] 640x360  掩膜像素=298  blob=4  簇=1  接受靶板=1
+    blob 面积: 62(6x12) 58(12x6) 58(6x12) 57(12x6) 
+    簇大小: 4    (只接受 [2,4] 根)
+    靶板: pending  灯条=4  中心=(320.0,235.4)  面积=236  共圆rtol=0.009
+    [对照] stage=0 score=0 targets=off off off off pending 
+    [对照] pending 靶 index=4 极角 166.5°（X-Z 平面）→ 该靶应位于画面内（识别已找到）
+    ✅ pending 靶 PnP 成功: 距离 4.086 m, 重投影 0.085 px
+
+[帧 13] 640x360  掩膜像素=298  blob=4  簇=1  接受靶板=1
+    blob 面积: 62(6x12) 58(12x6) 58(6x12) 57(12x6) 
+    簇大小: 4    (只接受 [2,4] 根)
+    靶板: pending  灯条=4  中心=(320.0,235.4)  面积=236  共圆rtol=0.009
+    [对照] stage=0 score=0 targets=off off off off pending 
+    [对照] pending 靶 index=4 极角 166.5°（X-Z 平面）→ 该靶应位于画面内（识别已找到）
+    ✅ pending 靶 PnP 成功: 距离 4.086 m, 重投影 0.085 px
+
+[帧 14] 640x360  掩膜像素=298  blob=4  簇=1  接受靶板=1
+    blob 面积: 62(6x12) 58(12x6) 58(6x12) 57(12x6) 
+    簇大小: 4    (只接受 [2,4] 根)
+    靶板: pending  灯条=4  中心=(320.0,235.4)  面积=236  共圆rtol=0.009
+    [对照] stage=0 score=0 targets=off off off off pending 
+    [对照] pending 靶 index=4 极角 166.5°（X-Z 平面）→ 该靶应位于画面内（识别已找到）
+    ✅ pending 靶 PnP 成功: 距离 4.086 m, 重投影 0.085 px
+
+[帧 15] 640x360  掩膜像素=298  blob=4  簇=1  接受靶板=1
+    blob 面积: 62(6x12) 58(12x6) 58(6x12) 57(12x6) 
+    簇大小: 4    (只接受 [2,4] 根)
+    靶板: pending  灯条=4  中心=(320.0,235.4)  面积=236  共圆rtol=0.009
+    [对照] stage=0 score=0 targets=off off off off pending 
+    [对照] pending 靶 index=4 极角 166.5°（X-Z 平面）→ 该靶应位于画面内（识别已找到）
+    ✅ pending 靶 PnP 成功: 距离 4.086 m, 重投影 0.085 px
+
+[帧 16] 640x360  掩膜像素=298  blob=4  簇=1  接受靶板=1
+    blob 面积: 62(6x12) 58(12x6) 58(6x12) 57(12x6) 
+    簇大小: 4    (只接受 [2,4] 根)
+    靶板: pending  灯条=4  中心=(320.0,235.4)  面积=236  共圆rtol=0.009
+    [对照] stage=0 score=0 targets=off off off off pending 
+    [对照] pending 靶 index=4 极角 166.5°（X-Z 平面）→ 该靶应位于画面内（识别已找到）
+    ✅ pending 靶 PnP 成功: 距离 4.086 m, 重投影 0.085 px
+
+[帧 17] 640x360  掩膜像素=298  blob=4  簇=1  接受靶板=1
+    blob 面积: 62(6x12) 58(12x6) 58(6x12) 57(12x6) 
+    簇大小: 4    (只接受 [2,4] 根)
+    靶板: pending  灯条=4  中心=(320.0,235.4)  面积=236  共圆rtol=0.009
+    [对照] stage=0 score=0 targets=off off off off pending 
+    [对照] pending 靶 index=4 极角 166.5°（X-Z 平面）→ 该靶应位于画面内（识别已找到）
+    ✅ pending 靶 PnP 成功: 距离 4.086 m, 重投影 0.085 px
+
+[帧 18] 640x360  掩膜像素=298  blob=4  簇=1  接受靶板=1
+    blob 面积: 62(6x12) 58(12x6) 58(6x12) 57(12x6) 
+    簇大小: 4    (只接受 [2,4] 根)
+    靶板: pending  灯条=4  中心=(320.0,235.4)  面积=236  共圆rtol=0.009
+    [对照] stage=0 score=0 targets=off off off off pending 
+    [对照] pending 靶 index=4 极角 166.5°（X-Z 平面）→ 该靶应位于画面内（识别已找到）
+    ✅ pending 靶 PnP 成功: 距离 4.086 m, 重投影 0.085 px
+
+[帧 19] 640x360  掩膜像素=298  blob=4  簇=1  接受靶板=1
+    blob 面积: 62(6x12) 58(12x6) 58(6x12) 57(12x6) 
+    簇大小: 4    (只接受 [2,4] 根)
+    靶板: pending  灯条=4  中心=(320.0,235.4)  面积=236  共圆rtol=0.009
+    [对照] stage=0 score=0 targets=off off off off pending 
+    [对照] pending 靶 index=4 极角 166.5°（X-Z 平面）→ 该靶应位于画面内（识别已找到）
+    ✅ pending 靶 PnP 成功: 距离 4.086 m, 重投影 0.085 px
+
+[帧 20] 640x360  掩膜像素=298  blob=4  簇=1  接受靶板=1
+    blob 面积: 62(6x12) 58(12x6) 58(6x12) 57(12x6) 
+    簇大小: 4    (只接受 [2,4] 根)
+    靶板: pending  灯条=4  中心=(320.0,235.4)  面积=236  共圆rtol=0.009
+    [对照] stage=0 score=0 targets=off off off off pending 
+    [对照] pending 靶 index=4 极角 166.5°（X-Z 平面）→ 该靶应位于画面内（识别已找到）
+    ✅ pending 靶 PnP 成功: 距离 4.086 m, 重投影 0.085 px
+
+[帧 21] 640x360  掩膜像素=298  blob=4  簇=1  接受靶板=1
+    blob 面积: 62(6x12) 58(12x6) 58(6x12) 57(12x6) 
+    簇大小: 4    (只接受 [2,4] 根)
+    靶板: pending  灯条=4  中心=(320.0,235.4)  面积=236  共圆rtol=0.009
+    [对照] stage=0 score=0 targets=off off off off pending 
+    [对照] pending 靶 index=4 极角 166.5°（X-Z 平面）→ 该靶应位于画面内（识别已找到）
+    ✅ pending 靶 PnP 成功: 距离 4.086 m, 重投影 0.085 px
+
+[帧 22] 640x360  掩膜像素=298  blob=4  簇=1  接受靶板=1
+    blob 面积: 62(6x12) 58(12x6) 58(6x12) 57(12x6) 
+    簇大小: 4    (只接受 [2,4] 根)
+    靶板: pending  灯条=4  中心=(320.0,235.4)  面积=236  共圆rtol=0.009
+    [对照] stage=0 score=0 targets=off off off off pending 
+    [对照] pending 靶 index=4 极角 166.5°（X-Z 平面）→ 该靶应位于画面内（识别已找到）
+    ✅ pending 靶 PnP 成功: 距离 4.086 m, 重投影 0.085 px
+
+[帧 23] 640x360  掩膜像素=298  blob=4  簇=1  接受靶板=1
+    blob 面积: 62(6x12) 58(12x6) 58(6x12) 57(12x6) 
+    簇大小: 4    (只接受 [2,4] 根)
+    靶板: pending  灯条=4  中心=(320.0,235.4)  面积=236  共圆rtol=0.009
+    [对照] stage=0 score=0 targets=off off off off pending 
+    [对照] pending 靶 index=4 极角 166.5°（X-Z 平面）→ 该靶应位于画面内（识别已找到）
+    ✅ pending 靶 PnP 成功: 距离 4.086 m, 重投影 0.085 px
+
