@@ -9,6 +9,5 @@
 演示视频链接：https://www.bilibili.com/video/BV1FdC9z2E5T/
 
 ## 代码
-
-- `1_stepper/`：C8T6 自写 HAL 固件（最新完整版）——舵机角度 + 动作队列 + ESP32 摇杆 + 步进电机 mcZ
-- `1_test/`：舵机 + 串口 + 摇杆版本（不含步进）
+- 1_stepper：舵机、步进电机
+- 1_test：舵机
