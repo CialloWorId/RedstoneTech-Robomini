@@ -9,5 +9,6 @@
 演示视频链接：https://www.bilibili.com/video/BV1FdC9z2E5T/
 
 ## 代码
-- 1_stepper：舵机、步进电机
-- 1_test：舵机
+
+- `1_stepper/`：四路舵机 + 步进电机的代码
+- `1_test/`：四路舵机的代码，没加步进
