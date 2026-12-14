@@ -1,16 +1,15 @@
 #include "Arduino.h"
 #include "WiFi.h"
 #include "ESPmDNS.h"
-#include "config.h"
+#include "init/config.h"
 
 TaskHandle_t TaskHandle_LED;
-SemaphoreHandle_t ClientMutex;
 volatile bool wifi_connected = false;
 volatile bool tcp_connected = false;
 WiFiServer server(TCP_PORT);
 WiFiClient client;
 
-void Task_LED(void *argument)
+void LEDTask(void *argument)
 {
     uint16_t interval = 200; // LED 闪烁间隔（ms）
 
@@ -42,7 +41,7 @@ void Task_LED(void *argument)
     }
 }
 
-void Task_NetManager(void *argument)
+void NetManagerTask(void *argument)
 {
     uint32_t connect_start = millis(); // WiFi 连接超时计时起点
 
@@ -58,16 +57,9 @@ void Task_NetManager(void *argument)
             {
                 // 从“已连接”变为“断开”，清理状态
                 wifi_connected = false;
-                tcp_connected = false;
                 connect_start = millis();
+                server.end();
                 MDNS.end();
-
-                // 显式关闭旧 TCP 客户端，释放 socket 资源
-                if (xSemaphoreTake(ClientMutex, pdMS_TO_TICKS(100)) == pdTRUE)
-                {
-                    client.stop();
-                    xSemaphoreGive(ClientMutex);
-                }
 
                 // 通知 LED 任务恢复闪烁指示
                 if (TaskHandle_LED != NULL)
@@ -89,7 +81,10 @@ void Task_NetManager(void *argument)
                 WiFi.begin(SSID, PASS);
             }
 
-            Serial.printf(".");
+            if (millis() % 1000 == 0)
+            {
+                Serial.printf(".");
+            }
         }
         else
         {
@@ -123,57 +118,94 @@ void Task_NetManager(void *argument)
             }
         }
 
-        // 管理tcp客户端
-        if (xSemaphoreTake(ClientMutex, pdMS_TO_TICKS(100)) == pdTRUE)
+        // 100ms周期轮询
+        vTaskDelay(pdMS_TO_TICKS(100));
+    }
+}
+
+void TransportTask(void *argument)
+{
+    for (;;)
+    {
+        if (!wifi_connected)
         {
-            // 当前无客户端时才尝试添加客户端
-            if (!client.connected())
+            if (tcp_connected)
             {
-                // 客户端从连接状态断开
-                if (tcp_connected)
-                {
-                    tcp_connected = false;
-                    Serial.printf("[NetManager] TCP客户端已断开\n");
-
-                    // 通知stm32停止（等通信协议定好后加上）
-
-                    // 通知 LED 任务恢复闪烁指示
-                    if (TaskHandle_LED != NULL)
-                    {
-                        xTaskNotifyGive(TaskHandle_LED);
-                    }
-                }
-
-                // 确保释放旧连接资源
                 client.stop();
+                tcp_connected = false;
 
-                // 尝试接受新客户端
-                WiFiClient newClient = server.available();
-                if (newClient)
+                // decoder.reset();
+                // 清空 rxQueue / txQueue
+                // 通知 Control 停车
+
+                if (TaskHandle_LED != NULL)
                 {
-                    client = newClient;
-                    tcp_connected = true;
-                    Serial.printf("[NetManager] 新客户端连入, IP: %s:%u\n",
-                                  client.remoteIP().toString().c_str(),
-                                  (unsigned)client.remotePort());
-
-                    // 客户端已连接，同步标志位
-                    tcp_connected = true;
-
-                    // 通知 LED 任务改变闪烁状态
-                    if (TaskHandle_LED != NULL)
-                    {
-                        xTaskNotifyGive(TaskHandle_LED);
-                    }
+                    xTaskNotifyGive(TaskHandle_LED);
                 }
             }
 
-            xSemaphoreGive(ClientMutex);
+            // 慢速轮询等待WiFi重连
+            vTaskDelay(pdMS_TO_TICKS(50));
+            continue;
         }
 
-        //TODO: 心跳保活
+        if (tcp_connected && !client.connected())
+        {
+            client.stop();
+            tcp_connected = false;
 
-        // 1 秒轮询周期
-        vTaskDelay(pdMS_TO_TICKS(1000));
+            // decoder.reset();
+            // 清空 rxQueue / txQueue
+            // 通知 Control 停车
+
+            Serial.printf("[Transport] TCP客户端已断开\n");
+            if (TaskHandle_LED != NULL)
+            {
+                xTaskNotifyGive(TaskHandle_LED);
+            }
+        }
+
+        WiFiClient newClient = server.available();
+        if (newClient)
+        {
+            if (tcp_connected)
+            {
+                // 已有客户端：新连接优先，踢掉旧连接
+                Serial.printf("[Transport] 新客户端 %s:%u 替换旧客户端 %s:%u\n",
+                              newClient.remoteIP().toString().c_str(),
+                              (unsigned)newClient.remotePort(),
+                              client.remoteIP().toString().c_str(),
+                              (unsigned)client.remotePort());
+
+                client.stop();
+
+                // 旧会话作废：
+                // decoder.reset();
+                // 清空 rxQueue / txQueue
+                // 通知 Control 停车，避免旧指令残留
+            }
+            else
+            {
+                Serial.printf("[Transport] 新客户端连入 %s:%u\n",
+                              newClient.remoteIP().toString().c_str(),
+                              (unsigned)newClient.remotePort());
+            }
+
+            client = newClient;
+            client.setNoDelay(true);
+            tcp_connected = true;
+
+            // 新会话重新开始：
+            // decoder.reset();
+            // 清空 rxQueue / txQueue
+
+            if (TaskHandle_LED != NULL)
+            {
+                xTaskNotifyGive(TaskHandle_LED);
+            }
+        }
+
+        // 10ms周期轮询
+        vTaskDelay(pdMS_TO_TICKS(10));
     }
 }

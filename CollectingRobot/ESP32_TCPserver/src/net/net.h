@@ -8,7 +8,8 @@ extern SemaphoreHandle_t ClientMutex;
 extern volatile bool tcp_connected;
 extern WiFiClient client;
 
-void Task_LED(void *argument);
-void Task_NetManager(void *argument);
+void LEDTask(void *argument);
+void NetManagerTask(void *argument);
+void TransportTask(void *argument);
 
 #endif
