@@ -37,7 +37,7 @@ Logger::Logger(const char *source, logLevel level)
     unsigned long seconds = (ms / 1000UL) % 60UL;
     unsigned long millisPart = ms % 1000UL;
 
-    snprintf(logstr, LOG_SIZE, "[%02lu:%02lu:%02lu.%03lu] [%s] [%s] >> ",
+    snprintf(logstr, LOG_SINGLE_SIZE, "[%02lu:%02lu:%02lu.%03lu] [%s] [%s] >> ",
              hours, minutes, seconds, millisPart,
              source, levelStr);
 }
@@ -71,12 +71,12 @@ void Logger::append(const char *str, size_t n)
     }
 
     size_t used = strlen(logstr);
-    if (used >= LOG_SIZE - 1)
+    if (used >= LOG_SINGLE_SIZE - 1)
     {
         return;
     }
 
-    size_t available = LOG_SIZE - 1 - used;
+    size_t available = LOG_SINGLE_SIZE - 1 - used;
     if (n > available)
     {
         n = available;
@@ -89,7 +89,7 @@ void Logger::append(const char *str, size_t n)
 
 void LogTask(void *argument)
 {
-    char buf[LOG_SIZE];
+    char buf[LOG_SINGLE_SIZE];
 
     for (;;)
     {
@@ -120,7 +120,7 @@ bool Logger::Init()
 
     LOG_SERIAL.begin(LOG_BAUD);
 
-    LogQueueHandle = xQueueCreate(LOG_QUEUE_DEPTH, LOG_SIZE);
+    LogQueueHandle = xQueueCreate(LOG_QUEUE_DEPTH, LOG_SINGLE_SIZE);
     if (LogQueueHandle == nullptr)
     {
         return false;

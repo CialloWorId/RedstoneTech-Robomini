@@ -1,14 +1,87 @@
 #include "Arduino.h"
 #include "WiFi.h"
 #include "ESPmDNS.h"
+#include <string.h>
 #include "src/init/config.h"
 #include "src/logger/logger.h"
+#include "src/codec/codec.h"
+#include "net.h"
 
 TaskHandle_t TaskHandle_LED;
 volatile bool wifi_connected = false;
 volatile bool tcp_connected = false;
 WiFiServer server(TCP_PORT);
 WiFiClient client;
+QueueHandle_t rxQueue = nullptr;
+QueueHandle_t txQueue = nullptr;
+
+static_assert(sizeof(LinkPacket) == LINK_PACKET_SIZE, "LinkPacket size mismatch");
+
+static Codec codec;
+static uint8_t rxScratch[TRANSPORT_RX_BUFFER_SIZE];
+static uint8_t txFrame[TRANSPORT_TX_BUFFER_SIZE];
+
+static void onCodecData(const uint8_t *data, uint8_t len, void *ctx)
+{
+    (void)ctx;
+    if (rxQueue == nullptr || len > PROTOCOL_MAX_DATA)
+    {
+        return;
+    }
+
+    LinkPacket pkt;
+    pkt.len = len;
+    if (len > 0)
+    {
+        memcpy(pkt.data, data, len);
+    }
+
+    if (xQueueSend(rxQueue, &pkt, 0) != pdTRUE)
+    {
+        LinkPacket drop;
+        xQueueReceive(rxQueue, &drop, 0);
+        xQueueSend(rxQueue, &pkt, 0);
+    }
+}
+
+static void resetSession()
+{
+    codec.reset();
+    if (rxQueue != nullptr)
+    {
+        xQueueReset(rxQueue);
+    }
+    if (txQueue != nullptr)
+    {
+        xQueueReset(txQueue);
+    }
+}
+
+bool transport_send_data(const uint8_t *data, uint8_t len)
+{
+    if (!tcp_connected || txQueue == nullptr || data == nullptr || len > PROTOCOL_MAX_DATA)
+    {
+        return false;
+    }
+
+    LinkPacket pkt;
+    pkt.len = len;
+    if (len > 0)
+    {
+        memcpy(pkt.data, data, len);
+    }
+
+    if (xQueueSend(txQueue, &pkt, 0) != pdTRUE)
+    {
+        LinkPacket drop;
+        xQueueReceive(txQueue, &drop, 0);
+        if (xQueueSend(txQueue, &pkt, 0) != pdTRUE)
+        {
+            return false;
+        }
+    }
+    return true;
+}
 
 void LEDTask(void *argument)
 {
@@ -46,7 +119,7 @@ void NetManagerTask(void *argument)
 {
     uint32_t connect_start = millis(); // WiFi 连接超时计时起点
 
-    Logger::log("NetManager", logLevel::Info) << "WiFi连接中";
+    Logger::log("NetManager", logLevel::Info) << "WiFi连接中...";
 
     for (;;)
     {
@@ -68,8 +141,8 @@ void NetManagerTask(void *argument)
                     xTaskNotifyGive(TaskHandle_LED);
                 }
 
-                Logger::log("NetManager", logLevel::Warn) << SSID << "连接已断开";
-                Logger::log("NetManager", logLevel::Info) << "WiFi重连中";
+                Logger::log("NetManager", logLevel::Warn) << WIFI_SSID << "连接已断开";
+                Logger::log("NetManager", logLevel::Info) << "WiFi重连中...";
             }
 
             // 连接超时：强制重启 WiFi 模块
@@ -79,7 +152,7 @@ void NetManagerTask(void *argument)
                 Logger::log("NetManager", logLevel::Warn) << "WiFi连接超时, 强制重启 WiFi 模块";
                 Logger::log("NetManager", logLevel::Info) << "WiFi连接中...";
                 WiFi.disconnect(true);
-                WiFi.begin(SSID, PASS);
+                WiFi.begin(WIFI_SSID, WIFI_PASS);
             }
         }
         else
@@ -89,7 +162,7 @@ void NetManagerTask(void *argument)
             {
                 // 从“未连接”变为“已连接”，初始化网络服务
                 wifi_connected = true;
-                Logger::log("NetManager", logLevel::Info) << SSID << "已连接";
+                Logger::log("NetManager", logLevel::Info) << WIFI_SSID << "已连接";
                 Logger::log("NetManager", logLevel::Info)
                     << "IP: " << WiFi.localIP().toString().c_str()
                     << ", 端口: " << TCP_PORT;
@@ -131,11 +204,9 @@ void TransportTask(void *argument)
             {
                 client.stop();
                 tcp_connected = false;
+                resetSession();
 
-                // decoder.reset();
-                // 清空 rxQueue / txQueue
                 // 通知 Control 停车
-
                 if (TaskHandle_LED != NULL)
                 {
                     xTaskNotifyGive(TaskHandle_LED);
@@ -151,9 +222,8 @@ void TransportTask(void *argument)
         {
             client.stop();
             tcp_connected = false;
+            resetSession();
 
-            // decoder.reset();
-            // 清空 rxQueue / txQueue
             // 通知 Control 停车
 
             Logger::log("Transport", logLevel::Warn) << "TCP客户端已断开";
@@ -163,7 +233,7 @@ void TransportTask(void *argument)
             }
         }
 
-        WiFiClient newClient = server.available();
+        WiFiClient newClient = server.accept();
         if (newClient)
         {
             if (tcp_connected)
@@ -178,8 +248,6 @@ void TransportTask(void *argument)
                 client.stop();
 
                 // 旧会话作废：
-                // decoder.reset();
-                // 清空 rxQueue / txQueue
                 // 通知 Control 停车，避免旧指令残留
             }
             else
@@ -192,14 +260,53 @@ void TransportTask(void *argument)
             client = newClient;
             client.setNoDelay(true);
             tcp_connected = true;
-
-            // 新会话重新开始：
-            // decoder.reset();
-            // 清空 rxQueue / txQueue
+            resetSession();
 
             if (TaskHandle_LED != NULL)
             {
                 xTaskNotifyGive(TaskHandle_LED);
+            }
+        }
+
+        if (tcp_connected)
+        {
+            // 接收：读 socket -> 解包 -> 回调入 rxQueue
+            if (client.available() > 0)
+            {
+                int avail = client.available();
+                int readLen = avail > static_cast<int>(sizeof(rxScratch))
+                                  ? static_cast<int>(sizeof(rxScratch))
+                                  : avail;
+                int n = client.read(rxScratch, readLen);
+                if (n > 0)
+                {
+                    codec.decode(rxScratch, static_cast<size_t>(n),
+                                 onCodecData, nullptr);
+                }
+            }
+
+            // 发送：从 txQueue 取 DATA -> 编码 -> 写 socket
+            LinkPacket txPkt;
+            if (txQueue != nullptr && xQueueReceive(txQueue, &txPkt, 0) == pdTRUE)
+            {
+                size_t frameLen = Codec::encode(txPkt.data, txPkt.len,
+                                                txFrame, sizeof(txFrame));
+                if (frameLen > 0)
+                {
+                    size_t written = client.write(txFrame, frameLen);
+                    if (written != frameLen)
+                    {
+                        Logger::log("Transport", logLevel::Warn)
+                            << "TCP发送失败, 断开连接";
+                        client.stop();
+                        tcp_connected = false;
+                        resetSession();
+                        if (TaskHandle_LED != NULL)
+                        {
+                            xTaskNotifyGive(TaskHandle_LED);
+                        }
+                    }
+                }
             }
         }
 

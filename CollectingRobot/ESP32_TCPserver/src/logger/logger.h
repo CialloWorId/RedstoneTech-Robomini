@@ -86,7 +86,7 @@ public:
     }
 
 private:
-    char logstr[LOG_SIZE];
+    char logstr[LOG_SINGLE_SIZE];
 
     Logger(const char *source, logLevel level);
     void append(const char *str, size_t n);
