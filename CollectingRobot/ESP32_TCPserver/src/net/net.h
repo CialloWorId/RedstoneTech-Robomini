@@ -4,8 +4,6 @@
 #include "WiFi.h"
 
 extern TaskHandle_t TaskHandle_LED;
-extern SemaphoreHandle_t ClientMutex;
-extern volatile bool tcp_connected;
 extern WiFiClient client;
 
 void LEDTask(void *argument);

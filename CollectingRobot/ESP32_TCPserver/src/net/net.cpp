@@ -1,7 +1,8 @@
 #include "Arduino.h"
 #include "WiFi.h"
 #include "ESPmDNS.h"
-#include "init/config.h"
+#include "src/init/config.h"
+#include "src/logger/logger.h"
 
 TaskHandle_t TaskHandle_LED;
 volatile bool wifi_connected = false;
@@ -45,7 +46,7 @@ void NetManagerTask(void *argument)
 {
     uint32_t connect_start = millis(); // WiFi 连接超时计时起点
 
-    Serial.printf("[NetManager] WiFi连接中");
+    Logger::log("NetManager", logLevel::Info) << "WiFi连接中";
 
     for (;;)
     {
@@ -67,23 +68,18 @@ void NetManagerTask(void *argument)
                     xTaskNotifyGive(TaskHandle_LED);
                 }
 
-                Serial.printf("[NetManager] %s连接已断开\n", SSID);
-                Serial.printf("[NetManager] WiFi重连中");
+                Logger::log("NetManager", logLevel::Warn) << SSID << "连接已断开";
+                Logger::log("NetManager", logLevel::Info) << "WiFi重连中";
             }
 
             // 连接超时：强制重启 WiFi 模块
             if (millis() - connect_start > TIMEOUT)
             {
                 connect_start = millis();
-                Serial.printf("\n[NetManager] WiFi连接超时, 强制重启 WiFi 模块\n");
-                Serial.printf("[NetManager] WiFi连接中");
+                Logger::log("NetManager", logLevel::Warn) << "WiFi连接超时, 强制重启 WiFi 模块";
+                Logger::log("NetManager", logLevel::Info) << "WiFi连接中...";
                 WiFi.disconnect(true);
                 WiFi.begin(SSID, PASS);
-            }
-
-            if (millis() % 1000 == 0)
-            {
-                Serial.printf(".");
             }
         }
         else
@@ -93,10 +89,10 @@ void NetManagerTask(void *argument)
             {
                 // 从“未连接”变为“已连接”，初始化网络服务
                 wifi_connected = true;
-                Serial.printf("\n[NetManager] %s已连接\n", SSID);
-                Serial.printf("[NetManager] IP: %s, 端口: %d\n",
-                              WiFi.localIP().toString().c_str(),
-                              TCP_PORT);
+                Logger::log("NetManager", logLevel::Info) << SSID << "已连接";
+                Logger::log("NetManager", logLevel::Info)
+                    << "IP: " << WiFi.localIP().toString().c_str()
+                    << ", 端口: " << TCP_PORT;
 
                 // 通知 LED 任务改变闪烁状态
                 if (TaskHandle_LED != NULL)
@@ -106,12 +102,14 @@ void NetManagerTask(void *argument)
 
                 if (MDNS.begin(MDNS_NAME))
                 {
-                    Serial.printf("[NetManager] mDNS启动成功, 域名: %s.local\n", MDNS_NAME);
+                    Logger::log("NetManager", logLevel::Info)
+                        << "mDNS启动成功, 域名: " << MDNS_NAME << ".local";
                     MDNS.addService("uart", "tcp", TCP_PORT);
                 }
                 else
                 {
-                    Serial.printf("[NetManager] mDNS启动失败, 请使用IP访问\n");
+                    Logger::log("NetManager", logLevel::Warn)
+                        << "mDNS启动失败, 请使用IP访问";
                 }
 
                 server.begin();
@@ -158,7 +156,7 @@ void TransportTask(void *argument)
             // 清空 rxQueue / txQueue
             // 通知 Control 停车
 
-            Serial.printf("[Transport] TCP客户端已断开\n");
+            Logger::log("Transport", logLevel::Warn) << "TCP客户端已断开";
             if (TaskHandle_LED != NULL)
             {
                 xTaskNotifyGive(TaskHandle_LED);
@@ -171,11 +169,11 @@ void TransportTask(void *argument)
             if (tcp_connected)
             {
                 // 已有客户端：新连接优先，踢掉旧连接
-                Serial.printf("[Transport] 新客户端 %s:%u 替换旧客户端 %s:%u\n",
-                              newClient.remoteIP().toString().c_str(),
-                              (unsigned)newClient.remotePort(),
-                              client.remoteIP().toString().c_str(),
-                              (unsigned)client.remotePort());
+                Logger::log("Transport", logLevel::Info)
+                    << "新客户端 " << newClient.remoteIP().toString().c_str()
+                    << ":" << (unsigned)newClient.remotePort()
+                    << " 替换旧客户端 " << client.remoteIP().toString().c_str()
+                    << ":" << (unsigned)client.remotePort();
 
                 client.stop();
 
@@ -186,9 +184,9 @@ void TransportTask(void *argument)
             }
             else
             {
-                Serial.printf("[Transport] 新客户端连入 %s:%u\n",
-                              newClient.remoteIP().toString().c_str(),
-                              (unsigned)newClient.remotePort());
+                Logger::log("Transport", logLevel::Info)
+                    << "新客户端连入 " << newClient.remoteIP().toString().c_str()
+                    << ":" << (unsigned)newClient.remotePort();
             }
 
             client = newClient;
