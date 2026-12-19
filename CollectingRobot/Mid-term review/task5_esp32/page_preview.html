@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
+<title>机甲杯底盘遥控</title>
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;background:#0e1318;color:#e8eef4;font-family:system-ui,"Microsoft YaHei",sans-serif;
+       min-height:100vh;display:flex;justify-content:center;padding:20px;user-select:none;-webkit-user-select:none}
+  .page{width:100%;max-width:980px}
+  .top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:4px 14px;margin-bottom:14px}
+  .top h1{font-size:19px;margin:0;letter-spacing:1px;font-weight:600}
+  .top .hint{font-size:12px;color:#7d93a8}
+  .grid{display:grid;grid-template-columns:290px 1fr;gap:14px;align-items:start}
+  @media (max-width:720px){.grid{grid-template-columns:1fr}}
+  .card{background:#151c25;border:1px solid #24303d;border-radius:14px;padding:14px 16px}
+  .card h2{font-size:13px;margin:0 0 10px;color:#9fb3c6;font-weight:600;letter-spacing:1px}
+  .col{display:flex;flex-direction:column;gap:14px}
+  .stick{position:relative;width:230px;height:230px;margin:6px auto 10px;border-radius:50%;
+         background:radial-gradient(circle at 50% 45%,#1c2632,#0c1117 72%);
+         border:2px solid #2c3c4e;touch-action:none;overflow:hidden}
+  .stick .cross{position:absolute;inset:0;opacity:.75;
+         background:linear-gradient(#243240,#243240) center/1px 100% no-repeat,
+                    linear-gradient(#243240,#243240) center/100% 1px no-repeat}
+  .stick .knob{position:absolute;left:50%;top:50%;width:34%;height:34%;border-radius:50%;
+         background:radial-gradient(circle at 35% 30%,#74d5ff,#1f87c9);
+         box-shadow:0 4px 18px rgba(60,170,255,.45);transform:translate(-50%,-50%);pointer-events:none}
+  .cap{text-align:center;font-size:12px;color:#7d93a8;line-height:1.6}
+  .row{display:flex;align-items:center;gap:10px;margin:8px 0}
+  .row label{width:56px;font-size:13px;color:#9fb3c6}
+  .btn{flex:1;padding:8px 0;border-radius:9px;border:1px solid #2c3c4e;background:#1b2430;color:#cfe0ee;
+       font-size:13px;cursor:pointer}
+  .btn.on{background:#1f6fa8;border-color:#3fa9e0;color:#fff}
+  .btn:active{transform:scale(.97)}
+  input[type=range]{flex:1;accent-color:#3fa9e0;min-width:0}
+  .val{width:40px;text-align:right;font-size:13px;color:#6fd3ff;font-variant-numeric:tabular-nums}
+  .stop{width:100%;margin-top:10px;padding:14px 0;border-radius:11px;border:none;cursor:pointer;
+        background:linear-gradient(180deg,#e5484d,#b3262b);color:#fff;font-size:17px;font-weight:700;letter-spacing:4px}
+  .stop.locked{background:linear-gradient(180deg,#2f9e63,#1c7a49)}
+  .spd{display:flex;align-items:center;gap:10px;margin:9px 0;font-size:13px}
+  .spd .nm{width:56px;color:#9fb3c6}
+  .spd .bar{flex:1;height:10px;border-radius:5px;background:#10161d;overflow:hidden;position:relative}
+  .spd .fill{position:absolute;top:0;bottom:0;left:50%;width:0;background:#3fa9e0;transition:width .06s linear}
+  .spd .fill.neg{background:#e8a33d}
+  .spd .num{width:86px;text-align:right;font-variant-numeric:tabular-nums;color:#cfe0ee}
+  .status{display:flex;flex-wrap:wrap;gap:14px;font-size:12px;color:#7d93a8;margin-top:8px}
+  .dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#5b6b7c;margin-right:5px}
+  .dot.ok{background:#4ade80}
+  .dot.bad{background:#f87171}
+</style>
+</head>
+<body>
+<script>
+/* 本地预览：假装有 ESP32，按页面指令算四轮速度（不连硬件） */
+(function () {
+  const st = {lock: false, gear: 50};
+  window.fetch = function (url) {
+    url = String(url);
+    const q = {};
+    const i = url.indexOf('?');
+    if (i >= 0) url.slice(i + 1).split('&').forEach(kv => {
+      const p = kv.split('=');
+      q[p[0]] = decodeURIComponent(p[1] || '');
+    });
+    const path = i >= 0 ? url.slice(0, i) : url;
+    if (path === '/stop') { st.lock = true; }
+    else if (path === '/go') { st.lock = false; }
+    else if (path === '/g') { st.gear = +q.g || st.gear; }
+    let body = {ok: 1, lock: st.lock ? 1 : 0, gear: st.gear, on: 1, pca: 1, s: [0, 0, 0, 0]};
+    if (path === '/d') {
+      const vx = st.lock ? 0 : (+q.vx || 0);
+      const vy = st.lock ? 0 : (+q.vy || 0);
+      const w  = st.lock ? 0 : (+q.w || 0);
+      const g  = st.gear / 100;
+      let fl = vx - vy - w, fr = vx + vy + w, rl = vx + vy - w, rr = vx - vy + w;
+      const m = Math.max(Math.abs(fl), Math.abs(fr), Math.abs(rl), Math.abs(rr), 1);
+      body.s = [fl, fr, rl, rr].map(v => Math.round(v * g * 600 / m));
+      body.cmd = [vx, vy, w];
+    }
+    return Promise.resolve({
+      ok: true,
+      json: () => Promise.resolve(body),
+      text: () => Promise.resolve('ok')
+    });
+  };
+})();
+</script>
+
+<div class="page">
+  <div class="top">
+    <h1>机甲杯底盘遥控 · ESP32</h1>
+    <div class="hint">热点 MechaCar · http://192.168.4.1</div>
+  </div>
+
+  <div class="grid">
+    <div class="card">
+      <h2>底盘摇杆</h2>
+      <div class="stick" id="stick"><div class="cross"></div><div class="knob" id="knob"></div></div>
+      <div class="cap">上推前进 · 下拉后退<br>左右 = 横向平移<br>电脑键盘：W/S 前后 · A/D 平移 · Q/E 转 · 空格停</div>
+    </div>
+
+    <div class="col">
+      <div class="card">
+        <h2>运动控制</h2>
+        <div class="row">
+          <label>速度档</label>
+          <button class="btn gear" data-g="20">20%</button>
+          <button class="btn gear on" data-g="50">50%</button>
+          <button class="btn gear" data-g="100">100%</button>
+        </div>
+        <div class="row">
+          <label>自转</label>
+          <input id="w" type="range" min="-100" max="100" value="0">
+          <span class="val" id="wv">0</span>
+          <button class="btn" id="w0" style="flex:0 0 56px">归零</button>
+        </div>
+        <div class="cap" style="text-align:left">自转：负值顺时针，正值逆时针</div>
+        <button class="stop" id="stop">急 停</button>
+      </div>
+
+      <div class="card">
+        <h2>四轮实测速度</h2>
+        <div class="spd"><span class="nm">A 左前</span><div class="bar"><div class="fill" id="f0"></div></div><span class="num" id="n0">0 mm/s</span></div>
+        <div class="spd"><span class="nm">B 右前</span><div class="bar"><div class="fill" id="f1"></div></div><span class="num" id="n1">0 mm/s</span></div>
+        <div class="spd"><span class="nm">C 左后</span><div class="bar"><div class="fill" id="f2"></div></div><span class="num" id="n2">0 mm/s</span></div>
+        <div class="spd"><span class="nm">D 右后</span><div class="bar"><div class="fill" id="f3"></div></div><span class="num" id="n3">0 mm/s</span></div>
+        <div class="status">
+          <span><i class="dot" id="dotM"></i><span id="txtM">驱动模块 --</span></span>
+          <span><i class="dot" id="dotP"></i><span id="txtP">舵机板 --</span></span>
+          <span id="txtCmd">指令 0.00 / 0.00 / 0.00</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>舵机 CH0 ~ CH3（接了 PCA9685 舵机板才有用）</h2>
+        <div class="row"><label>CH0</label><input id="r0" type="range" min="0" max="180" value="90"><span class="val" id="v0">90</span></div>
+        <div class="row"><label>CH1</label><input id="r1" type="range" min="0" max="180" value="90"><span class="val" id="v1">90</span></div>
+        <div class="row"><label>CH2</label><input id="r2" type="range" min="0" max="180" value="90"><span class="val" id="v2">90</span></div>
+        <div class="row"><label>CH3</label><input id="r3" type="range" min="0" max="180" value="90"><span class="val" id="v3">90</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+<script>
+const ctl = {vx: 0, vy: 0, w: 0, gear: 50, lock: false};
+
+/* ---- 摇杆：上=前进(vx+)，右=右移(vy-) ---- */
+const stick = document.getElementById('stick');
+const knob = document.getElementById('knob');
+let pid = null;
+
+function stickMove(e) {
+  if (ctl.lock) return;
+  const r = stick.getBoundingClientRect();
+  const R = r.width / 2;
+  let dx = e.clientX - (r.left + R);
+  let dy = e.clientY - (r.top + R);
+  const d = Math.hypot(dx, dy);
+  if (d > R) { dx *= R / d; dy *= R / d; }
+  knob.style.transform = 'translate(calc(-50% + ' + dx + 'px),calc(-50% + ' + dy + 'px))';
+  const nx = dx / R, ny = dy / R;
+  ctl.vx = Math.abs(ny) < 0.06 ? 0 : -ny;
+  ctl.vy = Math.abs(nx) < 0.06 ? 0 : -nx;
+}
+function stickReset() {
+  pid = null;
+  ctl.vx = 0; ctl.vy = 0;
+  knob.style.transform = 'translate(-50%,-50%)';
+}
+stick.addEventListener('pointerdown', e => {
+  if (ctl.lock) return;
+  pid = e.pointerId;
+  stick.setPointerCapture(pid);
+  stickMove(e);
+});
+stick.addEventListener('pointermove', e => { if (e.pointerId === pid) stickMove(e); });
+stick.addEventListener('pointerup', e => { if (e.pointerId === pid) stickReset(); });
+stick.addEventListener('pointercancel', e => { if (e.pointerId === pid) stickReset(); });
+
+/* ---- 自转滑条 ---- */
+const wEl = document.getElementById('w');
+const wv = document.getElementById('wv');
+function onW() {
+  ctl.w = ctl.lock ? 0 : (+wEl.value) / 100;
+  wv.textContent = wEl.value;
+}
+wEl.addEventListener('input', onW);
+document.getElementById('w0').addEventListener('click', () => { wEl.value = 0; onW(); });
+
+/* ---- 速度档 ---- */
+document.querySelectorAll('.gear').forEach(b => {
+  b.addEventListener('click', () => {
+    document.querySelectorAll('.gear').forEach(x => x.classList.remove('on'));
+    b.classList.add('on');
+    ctl.gear = +b.dataset.g;
+    fetch('/g?g=' + ctl.gear).catch(() => {});
+  });
+});
+
+/* ---- 急停 / 解除急停 ---- */
+const stopBtn = document.getElementById('stop');
+stopBtn.addEventListener('click', () => {
+  if (!ctl.lock) {
+    ctl.lock = true;
+    stickReset();
+    wEl.value = 0; wv.textContent = '0'; ctl.w = 0;
+    stopBtn.textContent = '解除急停';
+    stopBtn.classList.add('locked');
+    fetch('/stop').catch(() => {});
+  } else {
+    ctl.lock = false;
+    stopBtn.textContent = '急 停';
+    stopBtn.classList.remove('locked');
+    fetch('/go').catch(() => {});
+  }
+});
+
+/* ---- 电脑键盘 WASD：W/S 前后、A/D 平移、Q/E 自转、空格 停 ---- */
+const kbDown = new Set();
+let kbUsed = false;            /* 当前是否由键盘接管 */
+function kbApply() {
+  if (ctl.lock) { kbDown.clear(); return; }
+  const kx = (kbDown.has('KeyW') ? 1 : 0) - (kbDown.has('KeyS') ? 1 : 0);
+  const ky = (kbDown.has('KeyA') ? 1 : 0) - (kbDown.has('KeyD') ? 1 : 0);
+  const kw = (kbDown.has('KeyQ') ? 1 : 0) - (kbDown.has('KeyE') ? 1 : 0);
+  if (kx || ky || kw) {
+    kbUsed = true;
+    let vx = kx, vy = ky;
+    const len = Math.hypot(vx, vy);           /* 斜着走（如 W+D）合速度归一化到 1 */
+    if (len > 1) { vx /= len; vy /= len; }
+    ctl.vx = vx; ctl.vy = vy; ctl.w = kw;
+    wEl.value = kw * 100; wv.textContent = kw * 100;
+    const R = stick.clientWidth / 2;
+    knob.style.transform = 'translate(calc(-50% + ' + (-vy * R) + 'px),calc(-50% + ' + (-vx * R) + 'px))';
+  } else if (kbUsed) {
+    kbUsed = false;
+    ctl.vx = 0; ctl.vy = 0; ctl.w = 0;
+    wEl.value = 0; wv.textContent = 0;
+    if (pid === null) knob.style.transform = 'translate(-50%,-50%)';
+  }
+}
+window.addEventListener('keydown', e => {
+  if (e.code === 'Space') {                    /* 空格 = 立刻停车（清掉所有方向键状态） */
+    e.preventDefault();
+    kbDown.clear(); kbUsed = true; kbApply();
+    return;
+  }
+  if (e.code === 'KeyW' || e.code === 'KeyS' || e.code === 'KeyA' || e.code === 'KeyD' ||
+      e.code === 'KeyQ' || e.code === 'KeyE') {
+    e.preventDefault();
+    if (e.repeat) return;
+    kbDown.add(e.code);
+    kbApply();
+  }
+});
+window.addEventListener('keyup', e => { if (kbDown.delete(e.code)) kbApply(); });
+window.addEventListener('blur', () => { kbDown.clear(); kbApply(); });
+
+/* ---- 舵机滑条 ---- */
+const sv = [90, 90, 90, 90];
+let lastSv = 0;
+function sendServo() {
+  const now = Date.now();
+  if (now - lastSv < 50) return;
+  lastSv = now;
+  fetch('/s?a0=' + sv[0] + '&a1=' + sv[1] + '&a2=' + sv[2] + '&a3=' + sv[3]).catch(() => {});
+}
+for (let i = 0; i < 4; i++) {
+  const r = document.getElementById('r' + i);
+  const v = document.getElementById('v' + i);
+  r.addEventListener('input', () => { sv[i] = +r.value; v.textContent = r.value; sendServo(); });
+}
+
+/* ---- 25Hz 发指令 + 收四轮速度 ---- */
+const dotM = document.getElementById('dotM'), dotP = document.getElementById('dotP');
+const txtM = document.getElementById('txtM'), txtP = document.getElementById('txtP');
+let fails = 0;
+
+function showSpeeds(s) {
+  for (let i = 0; i < 4; i++) {
+    const mm = s[i] | 0;
+    document.getElementById('n' + i).textContent = mm + ' mm/s';
+    const f = document.getElementById('f' + i);
+    const pct = Math.min(50, Math.abs(mm) / 600 * 50);
+    if (mm >= 0) { f.classList.remove('neg'); f.style.left = '50%'; f.style.width = pct + '%'; }
+    else { f.classList.add('neg'); f.style.left = (50 - pct) + '%'; f.style.width = pct + '%'; }
+  }
+  document.getElementById('txtCmd').textContent =
+    '指令 ' + ctl.vx.toFixed(2) + ' / ' + ctl.vy.toFixed(2) + ' / ' + (ctl.lock ? 0 : ctl.w).toFixed(2);
+}
+
+async function loop() {
+  try {
+    const r = await fetch('/d?vx=' + ctl.vx.toFixed(3) + '&vy=' + ctl.vy.toFixed(3) +
+                          '&w=' + ctl.w.toFixed(3), {cache: 'no-store'});
+    const j = await r.json();
+    fails = 0;
+    dotM.className = 'dot ' + (j.on ? 'ok' : 'bad');
+    txtM.textContent = '驱动模块 ' + (j.on ? '在线' : '未连接');
+    dotP.className = 'dot ' + (j.pca ? 'ok' : 'bad');
+    txtP.textContent = '舵机板 ' + (j.pca ? '在线' : '未接');
+    showSpeeds(j.s);
+  } catch (e) {
+    fails++;
+    if (fails > 3) {
+      dotM.className = 'dot bad'; txtM.textContent = '驱动模块 掉线';
+      dotP.className = 'dot bad'; txtP.textContent = '舵机板 --';
+      showSpeeds([0, 0, 0, 0]);
+    }
+  }
+  setTimeout(loop, 40);
+}
+loop();
+</script>
+</body>
+</html>
