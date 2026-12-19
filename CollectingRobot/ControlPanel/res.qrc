@@ -1,17 +1,32 @@
 <RCC>
     <qresource prefix="/folder">
         <file>res/sound/click.wav</file>
-        <file>res/background/sunken.png</file>
-        <file>res/background/button.png</file>
-        <file>res/background/button_hover.png</file>
+        <file>res/background/window/sunken.png</file>
+        <file>res/background/window/raised.png</file>
+        <file>res/background/window/window.png</file>
+        <file>res/background/window/window_pane.png</file>
+        <file>res/background/window/mainBackground.png</file>
+        <file>res/background/button/button.png</file>
+        <file>res/background/button/button_hover.png</file>
+        <file>res/background/button/groove.png</file>
+        <file>res/background/button/tabBar.png</file>
+        <file>res/background/button/tabBar_selected_left.png</file>
+        <file>res/background/button/tabBar_selected_right.png</file>
+        <file>res/background/button/radio_unchecked.png</file>
+        <file>res/background/button/radio_unchecked_hover.png</file>
+        <file>res/background/button/radio_checked.png</file>
+        <file>res/background/button/radio_checked_hover.png</file>
         <file>res/font/unifont-16.0.04.ttf</file>
-        <file>res/background/raised.png</file>
-        <file>res/background/window.png</file>
-        <file>res/background/groove.png</file>
-        <file>res/background/tabBar.png</file>
-        <file>res/background/window_pane.png</file>
-        <file>res/background/tabBar_selected_left.png</file>
-        <file>res/background/tabBar_selected_right.png</file>
-        <file>res/background/mainBackground.png</file>
+        <file>res/background/netStatus/Server_Ping_1_2d_64.png</file>
+        <file>res/background/netStatus/Server_Ping_2_2d_64.png</file>
+        <file>res/background/netStatus/Server_Ping_3_2d_64.png</file>
+        <file>res/background/netStatus/Server_Ping_4_2d_64.png</file>
+        <file>res/background/netStatus/Server_Ping_5_2d_64.png</file>
+        <file>res/background/netStatus/Server_Pinging_1_2d_64.png</file>
+        <file>res/background/netStatus/Server_Pinging_2_2d_64.png</file>
+        <file>res/background/netStatus/Server_Pinging_3_2d_64.png</file>
+        <file>res/background/netStatus/Server_Pinging_4_2d_64.png</file>
+        <file>res/background/netStatus/Server_Pinging_5_2d_64.png</file>
+        <file>res/background/netStatus/Server_Unreachable_2d_64.png</file>
     </qresource>
 </RCC>

@@ -1,10 +1,10 @@
-#include "MCButton.h"
+#include "MCPushButton.h"
 
-MCButton::MCButton(QWidget *parent): QPushButton(parent)
+MCPushButton::MCPushButton(QWidget *parent): QPushButton(parent)
 {
 }
 
-void MCButton::paintEvent(QPaintEvent *event)
+void MCPushButton::paintEvent(QPaintEvent *event)
 {
     // 让 QSS 正常绘制按钮的背景、边框
     QStyleOption opt;

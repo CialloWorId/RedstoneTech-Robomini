@@ -10,9 +10,13 @@ class MCLabel: public QLabel
     Q_OBJECT
 public:
     explicit MCLabel(QWidget *parent = nullptr);
+    void setTextColor(QColor color);
 
 protected:
     void paintEvent(QPaintEvent *event) override;
+
+private:
+    QColor textColor;
 };
 
 #endif // MCLABEL_H

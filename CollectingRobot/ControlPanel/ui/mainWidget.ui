@@ -19,7 +19,7 @@
   <property name="minimumSize">
    <size>
     <width>1280</width>
-    <height>800</height>
+    <height>720</height>
    </size>
   </property>
   <property name="font">
@@ -31,24 +31,19 @@
    <string>拾取小车控制台</string>
   </property>
   <property name="styleSheet">
-   <string notr="true">QWidget {
-	background-image: url(:/folder/res/background/mainBackground.png)
+   <string notr="true">#stackedWidget {
+	background: url(:/folder/res/background/window/mainBackground.png) repeat 0 0;
+	border: none;
 }
 
-QPushButton {	border-image: url(:/folder/res/background/button.png) 9 9 9 9 stretch stretch;
+QPushButton {	border-image: url(:/folder/res/background/button/button.png) 9 9 9 9 stretch stretch;
 	border-width: 9px;
 	font-size: 12pt;
 	color: #FFFFFF;
 }
 
 QPushButton::hover {
-	border-image: url(:/folder/res/background/button_hover.png) 9 9 9 9 stretch stretch;
-}
-
-QLineEdit {
-	border-image: url(:/folder/res/background/sunken.png) 3 3 3 3 stretch stretch;
-	border-width: 3px;
-	font-size: 12pt;
+	border-image: url(:/folder/res/background/button/button_hover.png) 9 9 9 9 stretch stretch;
 }
 
 QSlider {
@@ -58,7 +53,7 @@ QSlider {
 
 QSlider::groove {
 	height: 40px;
-    border-image: url(:/folder/res/background/groove.png) 3 3 3 3 stretch stretch;
+    border-image: url(:/folder/res/background/button/groove.png) 3 3 3 3 stretch stretch;
 	border-width: 3px
 }
 
@@ -66,12 +61,12 @@ QSlider::handle {
 	width: 4px;
 	height: 40px;
 	margin: -3px -3px;
-	border-image: url(:/folder/res/background/button.png) 9 9 9 9 stretch stretch;
+	border-image: url(:/folder/res/background/button/button.png) 9 9 9 9 stretch stretch;
 	border-width: 9px;
 }
 
 QSlider[hovered=&quot;true&quot;]::handle {
-	border-image: url(:/folder/res/background/button_hover.png) 9 9 9 9 stretch stretch;
+	border-image: url(:/folder/res/background/button/button_hover.png) 9 9 9 9 stretch stretch;
 }
 
 QLabel {
@@ -79,18 +74,67 @@ QLabel {
 	font-size: 12pt;
 }
 
+#splitter, #frame_ControlPanel {
+    background: transparent;
+    border: none;
+}
+
 QSplitter::handle {
     background: transparent;
     border: none;
+}
+
+QRadioButton::indicator {
+    width: 26px;
+    height: 26px;
+    border: 3px solid #000000;
+    border-radius: 0px;
+    padding: 0px;
+    background: transparent;
+    image: url(:/folder/res/background/button/radio_unchecked.png);
+}
+
+QRadioButton::indicator:hover {
+    border-color: #ffffff;
+}
+
+QRadioButton::indicator:checked {
+    image: url(:/folder/res/background/button/radio_checked.png);
+}
+
+QLineEdit {
+    background-color: #000000;
+    color: #ffffff;
+    border: 3px solid #a0a0a0;
+    border-radius: 0px;
+    padding: 8px 12px;
+    font-size: 16pt;
+    selection-background-color: #ffffff;
+    selection-color: #000000;
 }</string>
   </property>
   <layout class="QVBoxLayout" name="verticalLayout_9">
+   <property name="leftMargin">
+    <number>0</number>
+   </property>
+   <property name="topMargin">
+    <number>0</number>
+   </property>
+   <property name="rightMargin">
+    <number>0</number>
+   </property>
+   <property name="bottomMargin">
+    <number>0</number>
+   </property>
    <item>
     <widget class="QStackedWidget" name="stackedWidget">
+     <property name="styleSheet">
+      <string notr="true"/>
+     </property>
      <property name="currentIndex">
       <number>0</number>
      </property>
-     <widget class="QWidget" name="page">
+     <widget class="QWidget" name="page_Main">
       <layout class="QVBoxLayout" name="verticalLayout_6">
        <item>
         <widget class="QFrame" name="frame_Top">
@@ -102,7 +146,7 @@ QSplitter::handle {
          </property>
          <property name="styleSheet">
           <string notr="true">QFrame {
-	border-image: url(:/folder/res/background/window.png) 12 12 12 12 stretch stretch;
+	border-image: url(:/folder/res/background/window/window.png) 12 12 12 12 stretch stretch;
     border-width:  12px;
 }</string>
          </property>
@@ -119,16 +163,16 @@ QSplitter::handle {
              <number>0</number>
             </property>
             <item>
-             <widget class="QFrame" name="frame_Condition">
+             <widget class="QFrame" name="frame_MainCtrl">
               <property name="sizePolicy">
-               <sizepolicy hsizetype="Expanding" vsizetype="Fixed">
+               <sizepolicy hsizetype="Expanding" vsizetype="Preferred">
                 <horstretch>0</horstretch>
                 <verstretch>0</verstretch>
                </sizepolicy>
               </property>
               <property name="styleSheet">
                <string notr="true">QFrame {
-	border-image: url(:/folder/res/background/sunken.png) 3 3 3 3 stretch stretch;
+	border-image: url(:/folder/res/background/window/sunken.png) 3 3 3 3 stretch stretch;
     border-width: 3px;
 	color: white;
 }
@@ -148,6 +192,12 @@ QLabel {
                <number>3</number>
               </property>
               <layout class="QHBoxLayout" name="horizontalLayout">
+               <property name="topMargin">
+                <number>0</number>
+               </property>
+               <property name="bottomMargin">
+                <number>0</number>
+               </property>
                <item>
                 <spacer name="horizontalSpacer_9">
                  <property name="orientation">
@@ -175,7 +225,7 @@ QLabel {
                 </widget>
                </item>
                <item>
-                <widget class="MCLabel" name="label_Status_MainCtrl">
+                <widget class="MCLabel" name="label_MainCtrlStatus">
                  <property name="sizePolicy">
                   <sizepolicy hsizetype="Minimum" vsizetype="Fixed">
                    <horstretch>0</horstretch>
@@ -191,15 +241,9 @@ QLabel {
                 </widget>
                </item>
                <item>
-                <widget class="MCLabel" name="label_ms_1">
-                 <property name="sizePolicy">
-                  <sizepolicy hsizetype="Fixed" vsizetype="Fixed">
-                   <horstretch>0</horstretch>
-                   <verstretch>0</verstretch>
-                  </sizepolicy>
-                 </property>
+                <widget class="netStatusIcon" name="netStatus_MainCtrl">
                  <property name="text">
-                  <string>- ms</string>
+                  <string/>
                  </property>
                 </widget>
                </item>
@@ -220,10 +264,10 @@ QLabel {
              </widget>
             </item>
             <item>
-             <widget class="QFrame" name="frame_10">
+             <widget class="QFrame" name="frame_EndCAM">
               <property name="styleSheet">
                <string notr="true">QFrame {
-	border-image: url(:/folder/res/background/sunken.png) 3 3 3 3 stretch stretch;
+	border-image: url(:/folder/res/background/window/sunken.png) 3 3 3 3 stretch stretch;
     border-width: 3px;
 	color: white;
 }
@@ -240,6 +284,12 @@ QLabel {
                <enum>QFrame::Shadow::Raised</enum>
               </property>
               <layout class="QHBoxLayout" name="horizontalLayout_25">
+               <property name="topMargin">
+                <number>0</number>
+               </property>
+               <property name="bottomMargin">
+                <number>0</number>
+               </property>
                <item>
                 <spacer name="horizontalSpacer_3">
                  <property name="orientation">
@@ -267,7 +317,7 @@ QLabel {
                 </widget>
                </item>
                <item>
-                <widget class="MCLabel" name="label_StatusEndCAM">
+                <widget class="MCLabel" name="label_EndCAMStatus">
                  <property name="sizePolicy">
                   <sizepolicy hsizetype="Minimum" vsizetype="Fixed">
                    <horstretch>0</horstretch>
@@ -283,15 +333,9 @@ QLabel {
                 </widget>
                </item>
                <item>
-                <widget class="MCLabel" name="label_ms_2">
-                 <property name="sizePolicy">
-                  <sizepolicy hsizetype="Fixed" vsizetype="Fixed">
-                   <horstretch>0</horstretch>
-                   <verstretch>0</verstretch>
-                  </sizepolicy>
-                 </property>
+                <widget class="netStatusIcon" name="netStatus_EndCAM">
                  <property name="text">
-                  <string>- ms</string>
+                  <string/>
                  </property>
                 </widget>
                </item>
@@ -312,10 +356,10 @@ QLabel {
              </widget>
             </item>
             <item>
-             <widget class="QFrame" name="frame_11">
+             <widget class="QFrame" name="frame_FrontCAM">
               <property name="styleSheet">
                <string notr="true">QFrame {
-	border-image: url(:/folder/res/background/sunken.png) 3 3 3 3 stretch stretch;
+	border-image: url(:/folder/res/background/window/sunken.png) 3 3 3 3 stretch stretch;
     border-width: 3px;
 	color: white;
 }
@@ -332,6 +376,12 @@ QLabel {
                <enum>QFrame::Shadow::Raised</enum>
               </property>
               <layout class="QHBoxLayout" name="horizontalLayout_26">
+               <property name="topMargin">
+                <number>0</number>
+               </property>
+               <property name="bottomMargin">
+                <number>0</number>
+               </property>
                <item>
                 <spacer name="horizontalSpacer_5">
                  <property name="orientation">
@@ -359,7 +409,7 @@ QLabel {
                 </widget>
                </item>
                <item>
-                <widget class="MCLabel" name="label_StatusFrontCAM">
+                <widget class="MCLabel" name="label_FrontCAMStatus">
                  <property name="sizePolicy">
                   <sizepolicy hsizetype="Minimum" vsizetype="Fixed">
                    <horstretch>0</horstretch>
@@ -375,15 +425,9 @@ QLabel {
                 </widget>
                </item>
                <item>
-                <widget class="MCLabel" name="label_ms_3">
-                 <property name="sizePolicy">
-                  <sizepolicy hsizetype="Fixed" vsizetype="Fixed">
-                   <horstretch>0</horstretch>
-                   <verstretch>0</verstretch>
-                  </sizepolicy>
-                 </property>
+                <widget class="netStatusIcon" name="netStatus_FrontCAM">
                  <property name="text">
-                  <string>- ms</string>
+                  <string/>
                  </property>
                 </widget>
                </item>
@@ -404,10 +448,10 @@ QLabel {
              </widget>
             </item>
             <item>
-             <widget class="QFrame" name="frame_12">
+             <widget class="QFrame" name="frame_ArmCtrl">
               <property name="styleSheet">
                <string notr="true">QFrame {
-	border-image: url(:/folder/res/background/sunken.png) 3 3 3 3 stretch stretch;
+	border-image: url(:/folder/res/background/window/sunken.png) 3 3 3 3 stretch stretch;
     border-width: 3px;
 	color: white;
 }
@@ -424,6 +468,12 @@ QLabel {
                <enum>QFrame::Shadow::Raised</enum>
               </property>
               <layout class="QHBoxLayout" name="horizontalLayout_27">
+               <property name="topMargin">
+                <number>0</number>
+               </property>
+               <property name="bottomMargin">
+                <number>0</number>
+               </property>
                <item>
                 <spacer name="horizontalSpacer_7">
                  <property name="orientation">
@@ -451,7 +501,7 @@ QLabel {
                 </widget>
                </item>
                <item>
-                <widget class="MCLabel" name="label_StatusArmCtrl">
+                <widget class="MCLabel" name="label_ArmCtrlStatus">
                  <property name="sizePolicy">
                   <sizepolicy hsizetype="Minimum" vsizetype="Fixed">
                    <horstretch>0</horstretch>
@@ -467,7 +517,7 @@ QLabel {
                 </widget>
                </item>
                <item>
-                <widget class="MCLabel" name="label_EnableArmCtrl">
+                <widget class="MCLabel" name="label_ArmCtrlEnable">
                  <property name="sizePolicy">
                   <sizepolicy hsizetype="Minimum" vsizetype="Fixed">
                    <horstretch>0</horstretch>
@@ -501,7 +551,7 @@ QLabel {
            </layout>
           </item>
           <item>
-           <widget class="MCButton" name="btn_Connect">
+           <widget class="MCPushButton" name="btn_Device">
             <property name="sizePolicy">
              <sizepolicy hsizetype="Fixed" vsizetype="Fixed">
               <horstretch>0</horstretch>
@@ -520,7 +570,7 @@ QLabel {
            </widget>
           </item>
           <item>
-           <widget class="MCButton" name="btn_Setup">
+           <widget class="MCPushButton" name="btn_Setup">
             <property name="sizePolicy">
              <sizepolicy hsizetype="Fixed" vsizetype="Fixed">
               <horstretch>0</horstretch>
@@ -539,7 +589,7 @@ QLabel {
            </widget>
           </item>
           <item>
-           <widget class="MCButton" name="btn_Log">
+           <widget class="MCPushButton" name="btn_Log">
             <property name="sizePolicy">
              <sizepolicy hsizetype="Fixed" vsizetype="Fixed">
               <horstretch>0</horstretch>
@@ -571,12 +621,12 @@ QLabel {
          <widget class="QFrame" name="frame_Camera">
           <property name="styleSheet">
            <string notr="true">QFrame {
-	border-image: url(:/folder/res/background/window.png) 12 12 12 12 stretch stretch;
+	border-image: url(:/folder/res/background/window/window.png) 12 12 12 12 stretch stretch;
     border-width:  12px;
 }
 
 QGraphicsView {
-	border-image: url(:/folder/res/background/sunken.png) 3 3 3 3 stretch stretch;
+	border-image: url(:/folder/res/background/window/sunken.png) 3 3 3 3 stretch stretch;
     border-width: 3px;
 }
 
@@ -641,7 +691,7 @@ QLabel {
               </spacer>
              </item>
              <item>
-              <widget class="MCButton" name="btn_CameraSwitch">
+              <widget class="MCPushButton" name="btn_CameraSwitch">
                <property name="sizePolicy">
                 <sizepolicy hsizetype="Fixed" vsizetype="Fixed">
                  <horstretch>0</horstretch>
@@ -693,7 +743,7 @@ QLabel {
             <widget class="QFrame" name="frame_Fixed">
              <property name="styleSheet">
               <string notr="true">QFrame {
-	border-image: url(:/folder/res/background/window.png) 12 12 12 12 stretch stretch;
+	border-image: url(:/folder/res/background/window/window.png) 12 12 12 12 stretch stretch;
     border-width:  12px;
 }
 
@@ -710,14 +760,361 @@ QLabel {
              </property>
              <layout class="QVBoxLayout" name="verticalLayout_2">
               <item>
-               <widget class="QLabel" name="label_Hold">
-                <property name="text">
-                 <string>货舱:</string>
-                </property>
-               </widget>
+               <layout class="QHBoxLayout" name="horizontalLayout_32">
+                <item>
+                 <spacer name="horizontalSpacer_44">
+                  <property name="orientation">
+                   <enum>Qt::Orientation::Horizontal</enum>
+                  </property>
+                  <property name="sizeHint" stdset="0">
+                   <size>
+                    <width>40</width>
+                    <height>20</height>
+                   </size>
+                  </property>
+                 </spacer>
+                </item>
+                <item>
+                 <widget class="QLabel" name="label_Hold">
+                  <property name="text">
+                   <string>货舱:</string>
+                  </property>
+                 </widget>
+                </item>
+                <item>
+                 <layout class="QHBoxLayout" name="horizontalLayout_24">
+                  <property name="spacing">
+                   <number>0</number>
+                  </property>
+                  <item>
+                   <widget class="QLabel" name="label_11">
+                    <property name="sizePolicy">
+                     <sizepolicy hsizetype="Fixed" vsizetype="Fixed">
+                      <horstretch>0</horstretch>
+                      <verstretch>0</verstretch>
+                     </sizepolicy>
+                    </property>
+                    <property name="minimumSize">
+                     <size>
+                      <width>32</width>
+                      <height>32</height>
+                     </size>
+                    </property>
+                    <property name="maximumSize">
+                     <size>
+                      <width>32</width>
+                      <height>32</height>
+                     </size>
+                    </property>
+                    <property name="styleSheet">
+                     <string notr="true">QLabel {
+	border-image: url(:/folder/res/background/window/sunken.png) 3 3 3 3 stretch stretch;
+    border-width: 3px;
+}</string>
+                    </property>
+                    <property name="text">
+                     <string/>
+                    </property>
+                   </widget>
+                  </item>
+                  <item>
+                   <widget class="QLabel" name="label_10">
+                    <property name="sizePolicy">
+                     <sizepolicy hsizetype="Fixed" vsizetype="Fixed">
+                      <horstretch>0</horstretch>
+                      <verstretch>0</verstretch>
+                     </sizepolicy>
+                    </property>
+                    <property name="minimumSize">
+                     <size>
+                      <width>32</width>
+                      <height>32</height>
+                     </size>
+                    </property>
+                    <property name="maximumSize">
+                     <size>
+                      <width>32</width>
+                      <height>32</height>
+                     </size>
+                    </property>
+                    <property name="styleSheet">
+                     <string notr="true">QLabel {
+	border-image: url(:/folder/res/background/window/sunken.png) 3 3 3 3 stretch stretch;
+    border-width: 3px;
+}</string>
+                    </property>
+                    <property name="text">
+                     <string/>
+                    </property>
+                   </widget>
+                  </item>
+                  <item>
+                   <widget class="QLabel" name="label_9">
+                    <property name="sizePolicy">
+                     <sizepolicy hsizetype="Fixed" vsizetype="Fixed">
+                      <horstretch>0</horstretch>
+                      <verstretch>0</verstretch>
+                     </sizepolicy>
+                    </property>
+                    <property name="minimumSize">
+                     <size>
+                      <width>32</width>
+                      <height>32</height>
+                     </size>
+                    </property>
+                    <property name="maximumSize">
+                     <size>
+                      <width>32</width>
+                      <height>32</height>
+                     </size>
+                    </property>
+                    <property name="styleSheet">
+                     <string notr="true">QLabel {
+	border-image: url(:/folder/res/background/window/sunken.png) 3 3 3 3 stretch stretch;
+    border-width: 3px;
+}</string>
+                    </property>
+                    <property name="text">
+                     <string/>
+                    </property>
+                   </widget>
+                  </item>
+                  <item>
+                   <widget class="QLabel" name="label_8">
+                    <property name="sizePolicy">
+                     <sizepolicy hsizetype="Fixed" vsizetype="Fixed">
+                      <horstretch>0</horstretch>
+                      <verstretch>0</verstretch>
+                     </sizepolicy>
+                    </property>
+                    <property name="minimumSize">
+                     <size>
+                      <width>32</width>
+                      <height>32</height>
+                     </size>
+                    </property>
+                    <property name="maximumSize">
+                     <size>
+                      <width>32</width>
+                      <height>32</height>
+                     </size>
+                    </property>
+                    <property name="styleSheet">
+                     <string notr="true">QLabel {
+	border-image: url(:/folder/res/background/window/sunken.png) 3 3 3 3 stretch stretch;
+    border-width: 3px;
+}</string>
+                    </property>
+                    <property name="text">
+                     <string/>
+                    </property>
+                   </widget>
+                  </item>
+                  <item>
+                   <widget class="QLabel" name="label_7">
+                    <property name="sizePolicy">
+                     <sizepolicy hsizetype="Fixed" vsizetype="Fixed">
+                      <horstretch>0</horstretch>
+                      <verstretch>0</verstretch>
+                     </sizepolicy>
+                    </property>
+                    <property name="minimumSize">
+                     <size>
+                      <width>32</width>
+                      <height>32</height>
+                     </size>
+                    </property>
+                    <property name="maximumSize">
+                     <size>
+                      <width>32</width>
+                      <height>32</height>
+                     </size>
+                    </property>
+                    <property name="styleSheet">
+                     <string notr="true">QLabel {
+	border-image: url(:/folder/res/background/window/sunken.png) 3 3 3 3 stretch stretch;
+    border-width: 3px;
+}</string>
+                    </property>
+                    <property name="text">
+                     <string/>
+                    </property>
+                   </widget>
+                  </item>
+                  <item>
+                   <widget class="QLabel" name="label_6">
+                    <property name="sizePolicy">
+                     <sizepolicy hsizetype="Fixed" vsizetype="Fixed">
+                      <horstretch>0</horstretch>
+                      <verstretch>0</verstretch>
+                     </sizepolicy>
+                    </property>
+                    <property name="minimumSize">
+                     <size>
+                      <width>32</width>
+                      <height>32</height>
+                     </size>
+                    </property>
+                    <property name="maximumSize">
+                     <size>
+                      <width>32</width>
+                      <height>32</height>
+                     </size>
+                    </property>
+                    <property name="styleSheet">
+                     <string notr="true">QLabel {
+	border-image: url(:/folder/res/background/window/sunken.png) 3 3 3 3 stretch stretch;
+    border-width: 3px;
+}</string>
+                    </property>
+                    <property name="text">
+                     <string/>
+                    </property>
+                   </widget>
+                  </item>
+                  <item>
+                   <widget class="QLabel" name="label_5">
+                    <property name="sizePolicy">
+                     <sizepolicy hsizetype="Fixed" vsizetype="Fixed">
+                      <horstretch>0</horstretch>
+                      <verstretch>0</verstretch>
+                     </sizepolicy>
+                    </property>
+                    <property name="minimumSize">
+                     <size>
+                      <width>32</width>
+                      <height>32</height>
+                     </size>
+                    </property>
+                    <property name="maximumSize">
+                     <size>
+                      <width>32</width>
+                      <height>32</height>
+                     </size>
+                    </property>
+                    <property name="styleSheet">
+                     <string notr="true">QLabel {
+	border-image: url(:/folder/res/background/window/sunken.png) 3 3 3 3 stretch stretch;
+    border-width: 3px;
+}</string>
+                    </property>
+                    <property name="text">
+                     <string/>
+                    </property>
+                   </widget>
+                  </item>
+                  <item>
+                   <widget class="QLabel" name="label_4">
+                    <property name="sizePolicy">
+                     <sizepolicy hsizetype="Fixed" vsizetype="Fixed">
+                      <horstretch>0</horstretch>
+                      <verstretch>0</verstretch>
+                     </sizepolicy>
+                    </property>
+                    <property name="minimumSize">
+                     <size>
+                      <width>32</width>
+                      <height>32</height>
+                     </size>
+                    </property>
+                    <property name="maximumSize">
+                     <size>
+                      <width>32</width>
+                      <height>32</height>
+                     </size>
+                    </property>
+                    <property name="styleSheet">
+                     <string notr="true">QLabel {
+	border-image: url(:/folder/res/background/window/sunken.png) 3 3 3 3 stretch stretch;
+    border-width: 3px;
+}</string>
+                    </property>
+                    <property name="text">
+                     <string/>
+                    </property>
+                   </widget>
+                  </item>
+                  <item>
+                   <widget class="QLabel" name="label_3">
+                    <property name="sizePolicy">
+                     <sizepolicy hsizetype="Fixed" vsizetype="Fixed">
+                      <horstretch>0</horstretch>
+                      <verstretch>0</verstretch>
+                     </sizepolicy>
+                    </property>
+                    <property name="minimumSize">
+                     <size>
+                      <width>32</width>
+                      <height>32</height>
+                     </size>
+                    </property>
+                    <property name="maximumSize">
+                     <size>
+                      <width>32</width>
+                      <height>32</height>
+                     </size>
+                    </property>
+                    <property name="styleSheet">
+                     <string notr="true">QLabel {
+	border-image: url(:/folder/res/background/window/sunken.png) 3 3 3 3 stretch stretch;
+    border-width: 3px;
+}</string>
+                    </property>
+                    <property name="text">
+                     <string/>
+                    </property>
+                   </widget>
+                  </item>
+                  <item>
+                   <widget class="QLabel" name="label">
+                    <property name="sizePolicy">
+                     <sizepolicy hsizetype="Fixed" vsizetype="Fixed">
+                      <horstretch>0</horstretch>
+                      <verstretch>0</verstretch>
+                     </sizepolicy>
+                    </property>
+                    <property name="minimumSize">
+                     <size>
+                      <width>32</width>
+                      <height>32</height>
+                     </size>
+                    </property>
+                    <property name="maximumSize">
+                     <size>
+                      <width>32</width>
+                      <height>32</height>
+                     </size>
+                    </property>
+                    <property name="styleSheet">
+                     <string notr="true">QLabel {
+	border-image: url(:/folder/res/background/window/sunken.png) 3 3 3 3 stretch stretch;
+    border-width: 3px;
+}</string>
+                    </property>
+                    <property name="text">
+                     <string/>
+                    </property>
+                   </widget>
+                  </item>
+                 </layout>
+                </item>
+                <item>
+                 <spacer name="horizontalSpacer_45">
+                  <property name="orientation">
+                   <enum>Qt::Orientation::Horizontal</enum>
+                  </property>
+                  <property name="sizeHint" stdset="0">
+                   <size>
+                    <width>40</width>
+                    <height>20</height>
+                   </size>
+                  </property>
+                 </spacer>
+                </item>
+               </layout>
               </item>
               <item>
-               <widget class="MCButton" name="btn_Stop">
+               <widget class="MCPushButton" name="btn_Stop">
                 <property name="sizePolicy">
                  <sizepolicy hsizetype="Minimum" vsizetype="Fixed">
                   <horstretch>0</horstretch>
@@ -747,13 +1144,13 @@ QLabel {
             <widget class="MCTabWidget" name="tabWidget">
              <property name="styleSheet">
               <string notr="true">QTabWidget::pane {
-	border-image: url(:/folder/res/background/window_pane.png) 12 12 12 12 stretch stretch;
+	border-image: url(:/folder/res/background/window/window_pane.png) 12 12 12 12 stretch stretch;
      border-width:  12px;
 	bottom: -12px;
 }
 
 QTabBar::tab {
-	border-image: url(:/folder/res/background/tabBar.png) 12 12 12 12 stretch stretch;
+	border-image: url(:/folder/res/background/button/tabBar.png) 12 12 12 12 stretch stretch;
 	border-width: 12px;
 	width: 90;
 	padding: 4px;
@@ -764,7 +1161,7 @@ QTabBar::tab {
 }
 
 QTabBar::tab:selected {
-	border-image: url(:/folder/res/background/tabBar_selected_left.png) 12 12 12 12 stretch stretch;
+	border-image: url(:/folder/res/background/button/tabBar_selected_left.png) 12 12 12 12 stretch stretch;
 	padding-bottom: 16px;
 	margin-bottom: 0px;
 }
@@ -781,18 +1178,6 @@ QTabBar::tab:selected {
                <string>底盘控制页</string>
               </attribute>
               <layout class="QVBoxLayout" name="verticalLayout_4">
-               <property name="leftMargin">
-                <number>0</number>
-               </property>
-               <property name="topMargin">
-                <number>0</number>
-               </property>
-               <property name="rightMargin">
-                <number>0</number>
-               </property>
-               <property name="bottomMargin">
-                <number>0</number>
-               </property>
                <item>
                 <layout class="QHBoxLayout" name="horizontalLayout_10">
                  <item>
@@ -815,7 +1200,7 @@ QTabBar::tab:selected {
                   <widget class="QFrame" name="frame_MaxSpeed">
                    <property name="styleSheet">
                     <string notr="true">QFrame {
-	border-image: url(:/folder/res/background/sunken.png) 3 3 3 3 stretch stretch;
+	border-image: url(:/folder/res/background/window/sunken.png) 3 3 3 3 stretch stretch;
     border-width: 3px;
 	color: white;
 }
@@ -842,28 +1227,28 @@ QLabel {
                      <number>2</number>
                     </property>
                     <item row="0" column="0">
-                     <widget class="MCLabel" name="label_3">
+                     <widget class="MCLabel" name="label_Vmax">
                       <property name="text">
                        <string>Vmax:</string>
                       </property>
                      </widget>
                     </item>
                     <item row="1" column="1">
-                     <widget class="MCLabel" name="label_17">
+                     <widget class="MCLabel" name="label_WmaxValue">
                       <property name="text">
                        <string>- rad/s</string>
                       </property>
                      </widget>
                     </item>
                     <item row="0" column="1">
-                     <widget class="MCLabel" name="label_14">
+                     <widget class="MCLabel" name="label_VmaxValue">
                       <property name="text">
                        <string>- m/s</string>
                       </property>
                      </widget>
                     </item>
                     <item row="1" column="0">
-                     <widget class="MCLabel" name="label_15">
+                     <widget class="MCLabel" name="label_Wmax">
                       <property name="text">
                        <string>Wmax:</string>
                       </property>
@@ -875,7 +1260,7 @@ QLabel {
                 </layout>
                </item>
                <item>
-                <widget class="QFrame" name="frame_Speed">
+                <widget class="QFrame" name="frame_CurentSpeed">
                  <property name="sizePolicy">
                   <sizepolicy hsizetype="Preferred" vsizetype="Preferred">
                    <horstretch>0</horstretch>
@@ -884,7 +1269,7 @@ QLabel {
                  </property>
                  <property name="styleSheet">
                   <string notr="true">QFrame {
-	border-image: url(:/folder/res/background/raised.png) 9 9 9 9 stretch stretch;
+	border-image: url(:/folder/res/background/window/raised.png) 9 9 9 9 stretch stretch;
 	border-width: 9px;
 }
 
@@ -894,19 +1279,16 @@ QLabel {
 }</string>
                  </property>
                  <layout class="QVBoxLayout" name="verticalLayout_12">
-                  <property name="topMargin">
-                   <number>0</number>
-                  </property>
                   <item>
-                   <widget class="QLabel" name="label_2">
+                   <widget class="QLabel" name="label_Speed">
                     <property name="sizePolicy">
-                     <sizepolicy hsizetype="Preferred" vsizetype="Preferred">
+                     <sizepolicy hsizetype="Preferred" vsizetype="Fixed">
                       <horstretch>0</horstretch>
                       <verstretch>0</verstretch>
                      </sizepolicy>
                     </property>
                     <property name="text">
-                     <string>当前速度</string>
+                     <string>速度状态</string>
                     </property>
                     <property name="alignment">
                      <set>Qt::AlignmentFlag::AlignCenter</set>
@@ -914,15 +1296,275 @@ QLabel {
                    </widget>
                   </item>
                   <item>
-                   <layout class="QHBoxLayout" name="horizontalLayout_9">
+                   <layout class="QGridLayout" name="gridLayout_2">
                     <property name="spacing">
                      <number>0</number>
                     </property>
-                    <item>
-                     <widget class="QFrame" name="frame_2">
+                    <item row="0" column="0">
+                     <widget class="QLabel" name="label_Target">
+                      <property name="text">
+                       <string>目标: </string>
+                      </property>
+                     </widget>
+                    </item>
+                    <item row="0" column="1">
+                     <widget class="QFrame" name="frame_TargetVx">
                       <property name="styleSheet">
                        <string notr="true">QFrame {
-	border-image: url(:/folder/res/background/sunken.png) 3 3 3 3 stretch stretch;
+	border-image: url(:/folder/res/background/window/sunken.png) 3 3 3 3 stretch stretch;
+    border-width: 3px;
+	color: white;
+}
+
+QLabel {
+	border: none;
+    background: transparent;
+}</string>
+                      </property>
+                      <property name="frameShape">
+                       <enum>QFrame::Shape::StyledPanel</enum>
+                      </property>
+                      <property name="frameShadow">
+                       <enum>QFrame::Shadow::Raised</enum>
+                      </property>
+                      <layout class="QHBoxLayout" name="horizontalLayout_29">
+                       <property name="topMargin">
+                        <number>4</number>
+                       </property>
+                       <property name="bottomMargin">
+                        <number>4</number>
+                       </property>
+                       <item>
+                        <spacer name="horizontalSpacer_21">
+                         <property name="orientation">
+                          <enum>Qt::Orientation::Horizontal</enum>
+                         </property>
+                         <property name="sizeHint" stdset="0">
+                          <size>
+                           <width>40</width>
+                           <height>20</height>
+                          </size>
+                         </property>
+                        </spacer>
+                       </item>
+                       <item>
+                        <widget class="MCLabel" name="label_TargetVx">
+                         <property name="sizePolicy">
+                          <sizepolicy hsizetype="Preferred" vsizetype="Preferred">
+                           <horstretch>0</horstretch>
+                           <verstretch>0</verstretch>
+                          </sizepolicy>
+                         </property>
+                         <property name="text">
+                          <string>Vx:</string>
+                         </property>
+                        </widget>
+                       </item>
+                       <item>
+                        <widget class="MCLabel" name="label_TargetVxValue">
+                         <property name="sizePolicy">
+                          <sizepolicy hsizetype="Preferred" vsizetype="Preferred">
+                           <horstretch>0</horstretch>
+                           <verstretch>0</verstretch>
+                          </sizepolicy>
+                         </property>
+                         <property name="text">
+                          <string>- m/s</string>
+                         </property>
+                        </widget>
+                       </item>
+                       <item>
+                        <spacer name="horizontalSpacer_23">
+                         <property name="orientation">
+                          <enum>Qt::Orientation::Horizontal</enum>
+                         </property>
+                         <property name="sizeHint" stdset="0">
+                          <size>
+                           <width>40</width>
+                           <height>20</height>
+                          </size>
+                         </property>
+                        </spacer>
+                       </item>
+                      </layout>
+                     </widget>
+                    </item>
+                    <item row="0" column="2">
+                     <widget class="QFrame" name="frame_TargetVy">
+                      <property name="styleSheet">
+                       <string notr="true">QFrame {
+	border-image: url(:/folder/res/background/window/sunken.png) 3 3 3 3 stretch stretch;
+    border-width: 3px;
+	color: white;
+}
+
+QLabel {
+	border: none;
+    background: transparent;
+}</string>
+                      </property>
+                      <property name="frameShape">
+                       <enum>QFrame::Shape::StyledPanel</enum>
+                      </property>
+                      <property name="frameShadow">
+                       <enum>QFrame::Shadow::Raised</enum>
+                      </property>
+                      <layout class="QHBoxLayout" name="horizontalLayout_30">
+                       <property name="topMargin">
+                        <number>4</number>
+                       </property>
+                       <property name="bottomMargin">
+                        <number>4</number>
+                       </property>
+                       <item>
+                        <spacer name="horizontalSpacer_24">
+                         <property name="orientation">
+                          <enum>Qt::Orientation::Horizontal</enum>
+                         </property>
+                         <property name="sizeHint" stdset="0">
+                          <size>
+                           <width>40</width>
+                           <height>20</height>
+                          </size>
+                         </property>
+                        </spacer>
+                       </item>
+                       <item>
+                        <widget class="MCLabel" name="label_TargetVy">
+                         <property name="sizePolicy">
+                          <sizepolicy hsizetype="Preferred" vsizetype="Preferred">
+                           <horstretch>0</horstretch>
+                           <verstretch>0</verstretch>
+                          </sizepolicy>
+                         </property>
+                         <property name="text">
+                          <string>Vy:</string>
+                         </property>
+                        </widget>
+                       </item>
+                       <item>
+                        <widget class="MCLabel" name="label_TargetVyValue">
+                         <property name="sizePolicy">
+                          <sizepolicy hsizetype="Preferred" vsizetype="Preferred">
+                           <horstretch>0</horstretch>
+                           <verstretch>0</verstretch>
+                          </sizepolicy>
+                         </property>
+                         <property name="text">
+                          <string>- m/s</string>
+                         </property>
+                        </widget>
+                       </item>
+                       <item>
+                        <spacer name="horizontalSpacer_25">
+                         <property name="orientation">
+                          <enum>Qt::Orientation::Horizontal</enum>
+                         </property>
+                         <property name="sizeHint" stdset="0">
+                          <size>
+                           <width>40</width>
+                           <height>20</height>
+                          </size>
+                         </property>
+                        </spacer>
+                       </item>
+                      </layout>
+                     </widget>
+                    </item>
+                    <item row="0" column="3">
+                     <widget class="QFrame" name="frame_TargetWz">
+                      <property name="styleSheet">
+                       <string notr="true">QFrame {
+	border-image: url(:/folder/res/background/window/sunken.png) 3 3 3 3 stretch stretch;
+    border-width: 3px;
+	color: white;
+}
+
+QLabel {
+	border: none;
+    background: transparent;
+}</string>
+                      </property>
+                      <property name="frameShape">
+                       <enum>QFrame::Shape::StyledPanel</enum>
+                      </property>
+                      <property name="frameShadow">
+                       <enum>QFrame::Shadow::Raised</enum>
+                      </property>
+                      <layout class="QHBoxLayout" name="horizontalLayout_31">
+                       <property name="topMargin">
+                        <number>4</number>
+                       </property>
+                       <property name="bottomMargin">
+                        <number>4</number>
+                       </property>
+                       <item>
+                        <spacer name="horizontalSpacer_26">
+                         <property name="orientation">
+                          <enum>Qt::Orientation::Horizontal</enum>
+                         </property>
+                         <property name="sizeHint" stdset="0">
+                          <size>
+                           <width>40</width>
+                           <height>20</height>
+                          </size>
+                         </property>
+                        </spacer>
+                       </item>
+                       <item>
+                        <widget class="MCLabel" name="label_TargetWz">
+                         <property name="sizePolicy">
+                          <sizepolicy hsizetype="Preferred" vsizetype="Preferred">
+                           <horstretch>0</horstretch>
+                           <verstretch>0</verstretch>
+                          </sizepolicy>
+                         </property>
+                         <property name="text">
+                          <string>Wz:</string>
+                         </property>
+                        </widget>
+                       </item>
+                       <item>
+                        <widget class="MCLabel" name="label_TargetWzValue">
+                         <property name="sizePolicy">
+                          <sizepolicy hsizetype="Preferred" vsizetype="Preferred">
+                           <horstretch>0</horstretch>
+                           <verstretch>0</verstretch>
+                          </sizepolicy>
+                         </property>
+                         <property name="text">
+                          <string>- rad/s</string>
+                         </property>
+                        </widget>
+                       </item>
+                       <item>
+                        <spacer name="horizontalSpacer_27">
+                         <property name="orientation">
+                          <enum>Qt::Orientation::Horizontal</enum>
+                         </property>
+                         <property name="sizeHint" stdset="0">
+                          <size>
+                           <width>40</width>
+                           <height>20</height>
+                          </size>
+                         </property>
+                        </spacer>
+                       </item>
+                      </layout>
+                     </widget>
+                    </item>
+                    <item row="1" column="0">
+                     <widget class="QLabel" name="label_Current">
+                      <property name="text">
+                       <string>当前: </string>
+                      </property>
+                     </widget>
+                    </item>
+                    <item row="1" column="1">
+                     <widget class="QFrame" name="frame_CurrentVx">
+                      <property name="styleSheet">
+                       <string notr="true">QFrame {
+	border-image: url(:/folder/res/background/window/sunken.png) 3 3 3 3 stretch stretch;
     border-width: 3px;
 	color: white;
 }
@@ -959,7 +1601,7 @@ QLabel {
                         </spacer>
                        </item>
                        <item>
-                        <widget class="MCLabel" name="label_4">
+                        <widget class="MCLabel" name="label_CurrentVx">
                          <property name="sizePolicy">
                           <sizepolicy hsizetype="Preferred" vsizetype="Preferred">
                            <horstretch>0</horstretch>
@@ -972,7 +1614,7 @@ QLabel {
                         </widget>
                        </item>
                        <item>
-                        <widget class="MCLabel" name="label_6">
+                        <widget class="MCLabel" name="label_CurrentVxValue">
                          <property name="sizePolicy">
                           <sizepolicy hsizetype="Preferred" vsizetype="Preferred">
                            <horstretch>0</horstretch>
@@ -1000,11 +1642,11 @@ QLabel {
                       </layout>
                      </widget>
                     </item>
-                    <item>
-                     <widget class="QFrame" name="frame_3">
+                    <item row="1" column="2">
+                     <widget class="QFrame" name="frame_CurrentVy">
                       <property name="styleSheet">
                        <string notr="true">QFrame {
-	border-image: url(:/folder/res/background/sunken.png) 3 3 3 3 stretch stretch;
+	border-image: url(:/folder/res/background/window/sunken.png) 3 3 3 3 stretch stretch;
     border-width: 3px;
 	color: white;
 }
@@ -1041,7 +1683,7 @@ QLabel {
                         </spacer>
                        </item>
                        <item>
-                        <widget class="MCLabel" name="label_12">
+                        <widget class="MCLabel" name="label_CurrentVy">
                          <property name="sizePolicy">
                           <sizepolicy hsizetype="Preferred" vsizetype="Preferred">
                            <horstretch>0</horstretch>
@@ -1054,7 +1696,7 @@ QLabel {
                         </widget>
                        </item>
                        <item>
-                        <widget class="MCLabel" name="label_10">
+                        <widget class="MCLabel" name="label_CurrentVyValue">
                          <property name="sizePolicy">
                           <sizepolicy hsizetype="Preferred" vsizetype="Preferred">
                            <horstretch>0</horstretch>
@@ -1082,11 +1724,11 @@ QLabel {
                       </layout>
                      </widget>
                     </item>
-                    <item>
-                     <widget class="QFrame" name="frame_9">
+                    <item row="1" column="3">
+                     <widget class="QFrame" name="frame_CurrentWz">
                       <property name="styleSheet">
                        <string notr="true">QFrame {
-	border-image: url(:/folder/res/background/sunken.png) 3 3 3 3 stretch stretch;
+	border-image: url(:/folder/res/background/window/sunken.png) 3 3 3 3 stretch stretch;
     border-width: 3px;
 	color: white;
 }
@@ -1123,7 +1765,7 @@ QLabel {
                         </spacer>
                        </item>
                        <item>
-                        <widget class="MCLabel" name="label_7">
+                        <widget class="MCLabel" name="label_CurrentWz">
                          <property name="sizePolicy">
                           <sizepolicy hsizetype="Preferred" vsizetype="Preferred">
                            <horstretch>0</horstretch>
@@ -1136,7 +1778,7 @@ QLabel {
                         </widget>
                        </item>
                        <item>
-                        <widget class="MCLabel" name="label_9">
+                        <widget class="MCLabel" name="label_CurrentWzValue">
                          <property name="sizePolicy">
                           <sizepolicy hsizetype="Preferred" vsizetype="Preferred">
                            <horstretch>0</horstretch>
@@ -1170,7 +1812,7 @@ QLabel {
                 </widget>
                </item>
                <item>
-                <widget class="QFrame" name="frame_Motor">
+                <widget class="QFrame" name="frame_MotorStatus">
                  <property name="sizePolicy">
                   <sizepolicy hsizetype="Preferred" vsizetype="Expanding">
                    <horstretch>0</horstretch>
@@ -1179,7 +1821,7 @@ QLabel {
                  </property>
                  <property name="styleSheet">
                   <string notr="true">QFrame {
-	border-image: url(:/folder/res/background/raised.png) 9 9 9 9 stretch stretch;
+	border-image: url(:/folder/res/background/window/raised.png) 9 9 9 9 stretch stretch;
 	border-width: 9px;
 }
 
@@ -1193,7 +1835,7 @@ QLabel {
                    <number>0</number>
                   </property>
                   <item>
-                   <widget class="QLabel" name="label">
+                   <widget class="QLabel" name="label_MotorStatus">
                     <property name="sizePolicy">
                      <sizepolicy hsizetype="Preferred" vsizetype="Fixed">
                       <horstretch>0</horstretch>
@@ -1214,10 +1856,10 @@ QLabel {
                      <number>0</number>
                     </property>
                     <item row="0" column="0">
-                     <widget class="QFrame" name="frame_4">
+                     <widget class="QFrame" name="frame_LFMotor">
                       <property name="styleSheet">
                        <string notr="true">QFrame {
-	border-image: url(:/folder/res/background/sunken.png) 3 3 3 3 stretch stretch;
+	border-image: url(:/folder/res/background/window/sunken.png) 3 3 3 3 stretch stretch;
     border-width: 3px;
 	color: white;
 }
@@ -1306,7 +1948,7 @@ QLabel {
                          <item>
                           <widget class="MCLabel" name="label_21">
                            <property name="text">
-                            <string>目标RPM:</string>
+                            <string>实际RPM:</string>
                            </property>
                           </widget>
                          </item>
@@ -1336,10 +1978,10 @@ QLabel {
                      </widget>
                     </item>
                     <item row="0" column="1">
-                     <widget class="QFrame" name="frame_5">
+                     <widget class="QFrame" name="frame_RFMotor">
                       <property name="styleSheet">
                        <string notr="true">QFrame {
-	border-image: url(:/folder/res/background/sunken.png) 3 3 3 3 stretch stretch;
+	border-image: url(:/folder/res/background/window/sunken.png) 3 3 3 3 stretch stretch;
     border-width: 3px;
 	color: white;
 }
@@ -1359,7 +2001,7 @@ QLabel {
                        <item>
                         <widget class="MCLabel" name="label_24">
                          <property name="text">
-                          <string>左前电机</string>
+                          <string>右前电机</string>
                          </property>
                          <property name="alignment">
                           <set>Qt::AlignmentFlag::AlignCenter</set>
@@ -1428,7 +2070,7 @@ QLabel {
                          <item>
                           <widget class="MCLabel" name="label_27">
                            <property name="text">
-                            <string>目标RPM:</string>
+                            <string>实际RPM:</string>
                            </property>
                           </widget>
                          </item>
@@ -1458,10 +2100,10 @@ QLabel {
                      </widget>
                     </item>
                     <item row="1" column="0">
-                     <widget class="QFrame" name="frame_7">
+                     <widget class="QFrame" name="frame_LBMotor">
                       <property name="styleSheet">
                        <string notr="true">QFrame {
-	border-image: url(:/folder/res/background/sunken.png) 3 3 3 3 stretch stretch;
+	border-image: url(:/folder/res/background/window/sunken.png) 3 3 3 3 stretch stretch;
     border-width: 3px;
 	color: white;
 }
@@ -1481,7 +2123,7 @@ QLabel {
                        <item>
                         <widget class="MCLabel" name="label_34">
                          <property name="text">
-                          <string>左前电机</string>
+                          <string>左后电机</string>
                          </property>
                          <property name="alignment">
                           <set>Qt::AlignmentFlag::AlignCenter</set>
@@ -1550,7 +2192,7 @@ QLabel {
                          <item>
                           <widget class="MCLabel" name="label_37">
                            <property name="text">
-                            <string>目标RPM:</string>
+                            <string>实际RPM:</string>
                            </property>
                           </widget>
                          </item>
@@ -1580,10 +2222,10 @@ QLabel {
                      </widget>
                     </item>
                     <item row="1" column="1">
-                     <widget class="QFrame" name="frame_6">
+                     <widget class="QFrame" name="frame_RBMotor">
                       <property name="styleSheet">
                        <string notr="true">QFrame {
-	border-image: url(:/folder/res/background/sunken.png) 3 3 3 3 stretch stretch;
+	border-image: url(:/folder/res/background/window/sunken.png) 3 3 3 3 stretch stretch;
     border-width: 3px;
 	color: white;
 }
@@ -1603,7 +2245,7 @@ QLabel {
                        <item>
                         <widget class="MCLabel" name="label_29">
                          <property name="text">
-                          <string>左前电机</string>
+                          <string>右后电机</string>
                          </property>
                          <property name="alignment">
                           <set>Qt::AlignmentFlag::AlignCenter</set>
@@ -1672,7 +2314,7 @@ QLabel {
                          <item>
                           <widget class="MCLabel" name="label_32">
                            <property name="text">
-                            <string>目标RPM:</string>
+                            <string>实际RPM:</string>
                            </property>
                           </widget>
                          </item>
@@ -1709,7 +2351,7 @@ QLabel {
                <item>
                 <layout class="QHBoxLayout" name="horizontalLayout_23">
                  <item>
-                  <widget class="MCButton" name="btn_Unload">
+                  <widget class="MCPushButton" name="btn_Unload">
                    <property name="minimumSize">
                     <size>
                      <width>0</width>
@@ -1722,7 +2364,7 @@ QLabel {
                   </widget>
                  </item>
                  <item>
-                  <widget class="MCButton" name="pushButton">
+                  <widget class="MCPushButton" name="btn_StopUnload">
                    <property name="minimumSize">
                     <size>
                      <width>0</width>
@@ -1868,7 +2510,7 @@ QLabel {
                 </layout>
                </item>
                <item>
-                <widget class="MCButton" name="btn_Claw">
+                <widget class="MCPushButton" name="btn_Claw">
                  <property name="minimumSize">
                   <size>
                    <width>0</width>
@@ -1884,7 +2526,7 @@ QLabel {
                 </widget>
                </item>
                <item>
-                <widget class="MCButton" name="btn_Load">
+                <widget class="MCPushButton" name="btn_Load">
                  <property name="minimumSize">
                   <size>
                    <width>0</width>
@@ -1897,7 +2539,7 @@ QLabel {
                 </widget>
                </item>
                <item>
-                <widget class="MCButton" name="btn_EnableController">
+                <widget class="MCPushButton" name="btn_EnableController">
                  <property name="minimumSize">
                   <size>
                    <width>0</width>
@@ -1922,17 +2564,793 @@ QLabel {
        </item>
       </layout>
      </widget>
-     <widget class="QWidget" name="page_2"/>
+     <widget class="QWidget" name="page_Device">
+      <property name="styleSheet">
+       <string notr="true">QLabel {
+	font-size: 16pt;
+	color: white;
+}
+
+QPushButton {
+	font-size: 16pt;
+}
+
+QRadioButton {
+	font-size: 16pt;
+	color: white;
+}
+
+#frame_Device {
+    background-color: rgba(0, 0, 0, 120);
+    border: none;
+    border-top: 3px solid #000000;
+    border-bottom: 3px solid #000000;
+    border-radius: 0px;
+}</string>
+      </property>
+      <layout class="QVBoxLayout" name="verticalLayout_14">
+       <property name="spacing">
+        <number>10</number>
+       </property>
+       <property name="leftMargin">
+        <number>0</number>
+       </property>
+       <property name="rightMargin">
+        <number>0</number>
+       </property>
+       <item>
+        <spacer name="verticalSpacer_BottomGap_2">
+         <property name="orientation">
+          <enum>Qt::Orientation::Vertical</enum>
+         </property>
+         <property name="sizeType">
+          <enum>QSizePolicy::Policy::Fixed</enum>
+         </property>
+         <property name="sizeHint" stdset="0">
+          <size>
+           <width>20</width>
+           <height>32</height>
+          </size>
+         </property>
+        </spacer>
+       </item>
+       <item>
+        <widget class="MCLabel" name="label_Device">
+         <property name="minimumSize">
+          <size>
+           <width>0</width>
+           <height>0</height>
+          </size>
+         </property>
+         <property name="baseSize">
+          <size>
+           <width>0</width>
+           <height>1</height>
+          </size>
+         </property>
+         <property name="text">
+          <string>设备连接</string>
+         </property>
+         <property name="alignment">
+          <set>Qt::AlignmentFlag::AlignBottom|Qt::AlignmentFlag::AlignHCenter</set>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QFrame" name="frame_Device">
+         <property name="styleSheet">
+          <string notr="true"/>
+         </property>
+         <property name="frameShape">
+          <enum>QFrame::Shape::StyledPanel</enum>
+         </property>
+         <property name="frameShadow">
+          <enum>QFrame::Shadow::Raised</enum>
+         </property>
+         <layout class="QVBoxLayout" name="verticalLayout_21">
+          <item>
+           <spacer name="verticalSpacer_11">
+            <property name="orientation">
+             <enum>Qt::Orientation::Vertical</enum>
+            </property>
+            <property name="sizeHint" stdset="0">
+             <size>
+              <width>20</width>
+              <height>40</height>
+             </size>
+            </property>
+           </spacer>
+          </item>
+          <item>
+           <layout class="QHBoxLayout" name="horizontalLayout_16">
+            <item>
+             <spacer name="horizontalSpacer_16">
+              <property name="orientation">
+               <enum>Qt::Orientation::Horizontal</enum>
+              </property>
+              <property name="sizeHint" stdset="0">
+               <size>
+                <width>40</width>
+                <height>20</height>
+               </size>
+              </property>
+             </spacer>
+            </item>
+            <item>
+             <layout class="QVBoxLayout" name="verticalLayout_16">
+              <item>
+               <layout class="QVBoxLayout" name="verticalLayout_13">
+                <item>
+                 <layout class="QHBoxLayout" name="horizontalLayout_9">
+                  <item>
+                   <widget class="MCLabel" name="label_MainCtrl_2">
+                    <property name="text">
+                     <string>主控板</string>
+                    </property>
+                   </widget>
+                  </item>
+                  <item>
+                   <spacer name="horizontalSpacer_46">
+                    <property name="orientation">
+                     <enum>Qt::Orientation::Horizontal</enum>
+                    </property>
+                    <property name="sizeHint" stdset="0">
+                     <size>
+                      <width>40</width>
+                      <height>20</height>
+                     </size>
+                    </property>
+                   </spacer>
+                  </item>
+                  <item>
+                   <widget class="netStatusIcon" name="netStatus_MainCtrl_2">
+                    <property name="text">
+                     <string/>
+                    </property>
+                   </widget>
+                  </item>
+                 </layout>
+                </item>
+                <item>
+                 <widget class="MCLabel" name="label_MainCtrlStatus_2">
+                  <property name="text">
+                   <string>未连接</string>
+                  </property>
+                 </widget>
+                </item>
+               </layout>
+              </item>
+              <item>
+               <spacer name="verticalSpacer">
+                <property name="orientation">
+                 <enum>Qt::Orientation::Vertical</enum>
+                </property>
+                <property name="sizeType">
+                 <enum>QSizePolicy::Policy::Fixed</enum>
+                </property>
+                <property name="sizeHint" stdset="0">
+                 <size>
+                  <width>20</width>
+                  <height>20</height>
+                 </size>
+                </property>
+               </spacer>
+              </item>
+              <item>
+               <widget class="MCRadioButton" name="rbtn_MainCtrl_IP">
+                <property name="text">
+                 <string>IP地址</string>
+                </property>
+                <property name="checked">
+                 <bool>true</bool>
+                </property>
+                <attribute name="buttonGroup">
+                 <string notr="true">btnGroup_MainCtrl</string>
+                </attribute>
+               </widget>
+              </item>
+              <item>
+               <widget class="MCLineEdit" name="lineEdit_MainCtrl_IP">
+                <property name="minimumSize">
+                 <size>
+                  <width>300</width>
+                  <height>0</height>
+                 </size>
+                </property>
+               </widget>
+              </item>
+              <item>
+               <spacer name="verticalSpacer_2">
+                <property name="orientation">
+                 <enum>Qt::Orientation::Vertical</enum>
+                </property>
+                <property name="sizeType">
+                 <enum>QSizePolicy::Policy::Fixed</enum>
+                </property>
+                <property name="sizeHint" stdset="0">
+                 <size>
+                  <width>20</width>
+                  <height>20</height>
+                 </size>
+                </property>
+               </spacer>
+              </item>
+              <item>
+               <widget class="MCRadioButton" name="rbtn_MainCtrl_mDNS">
+                <property name="text">
+                 <string>mDNS域名</string>
+                </property>
+                <attribute name="buttonGroup">
+                 <string notr="true">btnGroup_MainCtrl</string>
+                </attribute>
+               </widget>
+              </item>
+              <item>
+               <widget class="MCLineEdit" name="lineEdit_MainCtrl_mDNS">
+                <property name="minimumSize">
+                 <size>
+                  <width>300</width>
+                  <height>0</height>
+                 </size>
+                </property>
+                <property name="readOnly">
+                 <bool>true</bool>
+                </property>
+               </widget>
+              </item>
+              <item>
+               <spacer name="verticalSpacer_3">
+                <property name="orientation">
+                 <enum>Qt::Orientation::Vertical</enum>
+                </property>
+                <property name="sizeType">
+                 <enum>QSizePolicy::Policy::Fixed</enum>
+                </property>
+                <property name="sizeHint" stdset="0">
+                 <size>
+                  <width>20</width>
+                  <height>20</height>
+                 </size>
+                </property>
+               </spacer>
+              </item>
+              <item>
+               <widget class="MCLabel" name="label_MainCtrl_Port">
+                <property name="text">
+                 <string>端口</string>
+                </property>
+               </widget>
+              </item>
+              <item>
+               <widget class="MCLineEdit" name="lineEdit_MainCtrl_Port">
+                <property name="minimumSize">
+                 <size>
+                  <width>300</width>
+                  <height>0</height>
+                 </size>
+                </property>
+               </widget>
+              </item>
+             </layout>
+            </item>
+            <item>
+             <spacer name="horizontalSpacer_14">
+              <property name="orientation">
+               <enum>Qt::Orientation::Horizontal</enum>
+              </property>
+              <property name="sizeType">
+               <enum>QSizePolicy::Policy::Fixed</enum>
+              </property>
+              <property name="sizeHint" stdset="0">
+               <size>
+                <width>100</width>
+                <height>20</height>
+               </size>
+              </property>
+             </spacer>
+            </item>
+            <item>
+             <layout class="QVBoxLayout" name="verticalLayout_17">
+              <item>
+               <layout class="QVBoxLayout" name="verticalLayout_18">
+                <item>
+                 <layout class="QHBoxLayout" name="horizontalLayout_EndCAM">
+                  <item>
+                   <widget class="MCLabel" name="label_EndCAM_2">
+                    <property name="text">
+                     <string>末端摄像头</string>
+                    </property>
+                   </widget>
+                  </item>
+                  <item>
+                   <spacer name="horizontalSpacer_EndCAM">
+                    <property name="orientation">
+                     <enum>Qt::Orientation::Horizontal</enum>
+                    </property>
+                    <property name="sizeHint" stdset="0">
+                     <size>
+                      <width>40</width>
+                      <height>20</height>
+                     </size>
+                    </property>
+                   </spacer>
+                  </item>
+                  <item>
+                   <widget class="netStatusIcon" name="netStatus_EndCAM_2">
+                    <property name="text">
+                     <string/>
+                    </property>
+                   </widget>
+                  </item>
+                 </layout>
+                </item>
+                <item>
+                 <widget class="MCLabel" name="label_EndCAMStatus_2">
+                  <property name="text">
+                   <string>未连接</string>
+                  </property>
+                 </widget>
+                </item>
+               </layout>
+              </item>
+              <item>
+               <spacer name="verticalSpacer_4">
+                <property name="orientation">
+                 <enum>Qt::Orientation::Vertical</enum>
+                </property>
+                <property name="sizeType">
+                 <enum>QSizePolicy::Policy::Fixed</enum>
+                </property>
+                <property name="sizeHint" stdset="0">
+                 <size>
+                  <width>20</width>
+                  <height>20</height>
+                 </size>
+                </property>
+               </spacer>
+              </item>
+              <item>
+               <widget class="MCRadioButton" name="rbtn_EndCAM_IP">
+                <property name="text">
+                 <string>IP地址</string>
+                </property>
+                <property name="checked">
+                 <bool>true</bool>
+                </property>
+                <attribute name="buttonGroup">
+                 <string notr="true">btnGroup_EndCAM</string>
+                </attribute>
+               </widget>
+              </item>
+              <item>
+               <widget class="MCLineEdit" name="lineEdit_EndCAM_IP">
+                <property name="minimumSize">
+                 <size>
+                  <width>300</width>
+                  <height>0</height>
+                 </size>
+                </property>
+               </widget>
+              </item>
+              <item>
+               <spacer name="verticalSpacer_5">
+                <property name="orientation">
+                 <enum>Qt::Orientation::Vertical</enum>
+                </property>
+                <property name="sizeType">
+                 <enum>QSizePolicy::Policy::Fixed</enum>
+                </property>
+                <property name="sizeHint" stdset="0">
+                 <size>
+                  <width>20</width>
+                  <height>20</height>
+                 </size>
+                </property>
+               </spacer>
+              </item>
+              <item>
+               <widget class="MCRadioButton" name="rbtn_EndCAM_mDNS">
+                <property name="text">
+                 <string>mDNS域名</string>
+                </property>
+                <attribute name="buttonGroup">
+                 <string notr="true">btnGroup_EndCAM</string>
+                </attribute>
+               </widget>
+              </item>
+              <item>
+               <widget class="MCLineEdit" name="lineEdit_EndCAM_mDNS">
+                <property name="minimumSize">
+                 <size>
+                  <width>300</width>
+                  <height>0</height>
+                 </size>
+                </property>
+                <property name="readOnly">
+                 <bool>true</bool>
+                </property>
+               </widget>
+              </item>
+              <item>
+               <spacer name="verticalSpacer_6">
+                <property name="orientation">
+                 <enum>Qt::Orientation::Vertical</enum>
+                </property>
+                <property name="sizeType">
+                 <enum>QSizePolicy::Policy::Fixed</enum>
+                </property>
+                <property name="sizeHint" stdset="0">
+                 <size>
+                  <width>20</width>
+                  <height>20</height>
+                 </size>
+                </property>
+               </spacer>
+              </item>
+              <item>
+               <widget class="MCLabel" name="label_EndCAM_Port">
+                <property name="text">
+                 <string>端口</string>
+                </property>
+               </widget>
+              </item>
+              <item>
+               <widget class="MCLineEdit" name="lineEdit_EndCAM_Port">
+                <property name="minimumSize">
+                 <size>
+                  <width>300</width>
+                  <height>0</height>
+                 </size>
+                </property>
+               </widget>
+              </item>
+             </layout>
+            </item>
+            <item>
+             <spacer name="horizontalSpacer_15">
+              <property name="orientation">
+               <enum>Qt::Orientation::Horizontal</enum>
+              </property>
+              <property name="sizeType">
+               <enum>QSizePolicy::Policy::Fixed</enum>
+              </property>
+              <property name="sizeHint" stdset="0">
+               <size>
+                <width>100</width>
+                <height>20</height>
+               </size>
+              </property>
+             </spacer>
+            </item>
+            <item>
+             <layout class="QVBoxLayout" name="verticalLayout_19">
+              <item>
+               <layout class="QVBoxLayout" name="verticalLayout_20">
+                <item>
+                 <layout class="QHBoxLayout" name="horizontalLayout_FrontCAM">
+                  <item>
+                   <widget class="MCLabel" name="label_FrontCAM_2">
+                    <property name="text">
+                     <string>前视摄像头</string>
+                    </property>
+                   </widget>
+                  </item>
+                  <item>
+                   <spacer name="horizontalSpacer_FrontCAM">
+                    <property name="orientation">
+                     <enum>Qt::Orientation::Horizontal</enum>
+                    </property>
+                    <property name="sizeHint" stdset="0">
+                     <size>
+                      <width>40</width>
+                      <height>20</height>
+                     </size>
+                    </property>
+                   </spacer>
+                  </item>
+                  <item>
+                   <widget class="netStatusIcon" name="netStatus_FrontCAM_2">
+                    <property name="text">
+                     <string/>
+                    </property>
+                   </widget>
+                  </item>
+                 </layout>
+                </item>
+                <item>
+                 <widget class="MCLabel" name="label_FrontCAMStatus_2">
+                  <property name="text">
+                   <string>未连接</string>
+                  </property>
+                 </widget>
+                </item>
+               </layout>
+              </item>
+              <item>
+               <spacer name="verticalSpacer_7">
+                <property name="orientation">
+                 <enum>Qt::Orientation::Vertical</enum>
+                </property>
+                <property name="sizeType">
+                 <enum>QSizePolicy::Policy::Fixed</enum>
+                </property>
+                <property name="sizeHint" stdset="0">
+                 <size>
+                  <width>20</width>
+                  <height>20</height>
+                 </size>
+                </property>
+               </spacer>
+              </item>
+              <item>
+               <widget class="MCRadioButton" name="rbtn_FrontCAM_MJPEG">
+                <property name="text">
+                 <string>MJPEG</string>
+                </property>
+                <property name="checked">
+                 <bool>true</bool>
+                </property>
+                <attribute name="buttonGroup">
+                 <string notr="true">btnGroup_FrontCAM</string>
+                </attribute>
+               </widget>
+              </item>
+              <item>
+               <widget class="MCLineEdit" name="lineEdit_FrontCAM_MJPEG">
+                <property name="minimumSize">
+                 <size>
+                  <width>300</width>
+                  <height>0</height>
+                 </size>
+                </property>
+               </widget>
+              </item>
+              <item>
+               <spacer name="verticalSpacer_8">
+                <property name="orientation">
+                 <enum>Qt::Orientation::Vertical</enum>
+                </property>
+                <property name="sizeType">
+                 <enum>QSizePolicy::Policy::Fixed</enum>
+                </property>
+                <property name="sizeHint" stdset="0">
+                 <size>
+                  <width>20</width>
+                  <height>20</height>
+                 </size>
+                </property>
+               </spacer>
+              </item>
+              <item>
+               <widget class="MCRadioButton" name="rbtn_FrontCAM_RTSP">
+                <property name="text">
+                 <string>RTSP</string>
+                </property>
+                <attribute name="buttonGroup">
+                 <string notr="true">btnGroup_FrontCAM</string>
+                </attribute>
+               </widget>
+              </item>
+              <item>
+               <widget class="MCLineEdit" name="lineEdit_FrontCAM_RTSP">
+                <property name="minimumSize">
+                 <size>
+                  <width>300</width>
+                  <height>0</height>
+                 </size>
+                </property>
+                <property name="readOnly">
+                 <bool>true</bool>
+                </property>
+               </widget>
+              </item>
+              <item>
+               <spacer name="verticalSpacer_9">
+                <property name="orientation">
+                 <enum>Qt::Orientation::Vertical</enum>
+                </property>
+                <property name="sizeType">
+                 <enum>QSizePolicy::Policy::Fixed</enum>
+                </property>
+                <property name="sizeHint" stdset="0">
+                 <size>
+                  <width>20</width>
+                  <height>20</height>
+                 </size>
+                </property>
+               </spacer>
+              </item>
+              <item>
+               <widget class="MCLabel" name="label_FrontCAM_Port">
+                <property name="text">
+                 <string>端口</string>
+                </property>
+                <property name="alignment">
+                 <set>Qt::AlignmentFlag::AlignLeading|Qt::AlignmentFlag::AlignLeft|Qt::AlignmentFlag::AlignVCenter</set>
+                </property>
+               </widget>
+              </item>
+              <item>
+               <widget class="MCLineEdit" name="lineEdit_FrontCAM_Port">
+                <property name="minimumSize">
+                 <size>
+                  <width>300</width>
+                  <height>0</height>
+                 </size>
+                </property>
+               </widget>
+              </item>
+             </layout>
+            </item>
+            <item>
+             <spacer name="horizontalSpacer_17">
+              <property name="orientation">
+               <enum>Qt::Orientation::Horizontal</enum>
+              </property>
+              <property name="sizeHint" stdset="0">
+               <size>
+                <width>40</width>
+                <height>20</height>
+               </size>
+              </property>
+             </spacer>
+            </item>
+           </layout>
+          </item>
+          <item>
+           <spacer name="verticalSpacer_10">
+            <property name="orientation">
+             <enum>Qt::Orientation::Vertical</enum>
+            </property>
+            <property name="sizeHint" stdset="0">
+             <size>
+              <width>20</width>
+              <height>40</height>
+             </size>
+            </property>
+           </spacer>
+          </item>
+         </layout>
+        </widget>
+       </item>
+       <item>
+        <spacer name="verticalSpacer_BottomGap">
+         <property name="orientation">
+          <enum>Qt::Orientation::Vertical</enum>
+         </property>
+         <property name="sizeType">
+          <enum>QSizePolicy::Policy::Fixed</enum>
+         </property>
+         <property name="sizeHint" stdset="0">
+          <size>
+           <width>20</width>
+           <height>32</height>
+          </size>
+         </property>
+        </spacer>
+       </item>
+       <item>
+        <layout class="QHBoxLayout" name="horizontalLayout_8">
+         <property name="spacing">
+          <number>10</number>
+         </property>
+         <item>
+          <spacer name="horizontalSpacer_12">
+           <property name="orientation">
+            <enum>Qt::Orientation::Horizontal</enum>
+           </property>
+           <property name="sizeHint" stdset="0">
+            <size>
+             <width>40</width>
+             <height>20</height>
+            </size>
+           </property>
+          </spacer>
+         </item>
+         <item>
+          <widget class="MCPushButton" name="btn_ConnectClean">
+           <property name="minimumSize">
+            <size>
+             <width>200</width>
+             <height>50</height>
+            </size>
+           </property>
+           <property name="text">
+            <string>清空</string>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <widget class="MCPushButton" name="btn_DeviceConnect">
+           <property name="minimumSize">
+            <size>
+             <width>200</width>
+             <height>50</height>
+            </size>
+           </property>
+           <property name="text">
+            <string>连接</string>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <widget class="MCPushButton" name="btn_DeviceDisconnect">
+           <property name="minimumSize">
+            <size>
+             <width>200</width>
+             <height>50</height>
+            </size>
+           </property>
+           <property name="text">
+            <string>断开</string>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <widget class="MCPushButton" name="btn_DeviveComplete">
+           <property name="minimumSize">
+            <size>
+             <width>200</width>
+             <height>50</height>
+            </size>
+           </property>
+           <property name="text">
+            <string>完成</string>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <spacer name="horizontalSpacer_13">
+           <property name="orientation">
+            <enum>Qt::Orientation::Horizontal</enum>
+           </property>
+           <property name="sizeHint" stdset="0">
+            <size>
+             <width>40</width>
+             <height>20</height>
+            </size>
+           </property>
+          </spacer>
+         </item>
+        </layout>
+       </item>
+      </layout>
+     </widget>
+     <widget class="QWidget" name="page_Setup">
+      <widget class="QPushButton" name="btn_SetupComplete">
+       <property name="geometry">
+        <rect>
+         <x>0</x>
+         <y>0</y>
+         <width>161</width>
+         <height>61</height>
+        </rect>
+       </property>
+       <property name="text">
+        <string>完成</string>
+       </property>
+      </widget>
+     </widget>
+     <widget class="QWidget" name="page_Log">
+      <widget class="QPushButton" name="btn_LogComplete">
+       <property name="geometry">
+        <rect>
+         <x>0</x>
+         <y>0</y>
+         <width>161</width>
+         <height>61</height>
+        </rect>
+       </property>
+       <property name="text">
+        <string>完成</string>
+       </property>
+      </widget>
+     </widget>
     </widget>
    </item>
   </layout>
  </widget>
  <customwidgets>
-  <customwidget>
-   <class>MCButton</class>
-   <extends>QPushButton</extends>
-   <header location="global">MCButton.h</header>
-  </customwidget>
   <customwidget>
    <class>MCLabel</class>
    <extends>QLabel</extends>
@@ -1949,7 +3367,32 @@ QLabel {
    <header location="global">MCTabWidget.h</header>
    <container>1</container>
   </customwidget>
+  <customwidget>
+   <class>MCPushButton</class>
+   <extends>QPushButton</extends>
+   <header location="global">MCPushButton.h</header>
+  </customwidget>
+  <customwidget>
+   <class>MCRadioButton</class>
+   <extends>QRadioButton</extends>
+   <header location="global">MCRadioButton.h</header>
+  </customwidget>
+  <customwidget>
+   <class>MCLineEdit</class>
+   <extends>QLineEdit</extends>
+   <header location="global">MCLineEdit.h</header>
+  </customwidget>
+  <customwidget>
+   <class>netStatusIcon</class>
+   <extends>QLabel</extends>
+   <header location="global">netStatusIcon.h</header>
+  </customwidget>
  </customwidgets>
  <resources/>
  <connections/>
+ <buttongroups>
+  <buttongroup name="btnGroup_MainCtrl"/>
+  <buttongroup name="btnGroup_FrontCAM"/>
+  <buttongroup name="btnGroup_EndCAM"/>
+ </buttongroups>
 </ui>

@@ -8,17 +8,22 @@ set(CMAKE_AUTORCC ON)
 
 qt_add_executable(CollectingRobotControlPanel
     WIN32 MACOSX_BUNDLE
-    src/main.cpp
+
     widgets/clickSoundFilter.h widgets/clickSoundFilter.cpp
-    widgets/MCButton.h widgets/MCButton.cpp
+    widgets/MCPushButton.h widgets/MCPushButton.cpp
+    widgets/MCRadioButton.h widgets/MCRadioButton.cpp
+    widgets/MCLineEdit.h widgets/MCLineEdit.cpp
     widgets/MCLabel.h widgets/MCLabel.cpp
     widgets/MCSlider.h widgets/MCSlider.cpp
-    ui/mainWidget.ui include/mainWidget.h src/mainWidget.cpp
-    ui/connectWidget.ui include/connectWidget.h src/connectWidget.cpp
-    include/logWidget.h src/logWidget.cpp
-    res.qrc
     widgets/MCTabWidget.h widgets/MCTabWidget.cpp
+    widgets/netStatusIcon.h widgets/netStatusIcon.cpp
 
+    src/main.cpp
+
+    include/RobotClient.h src/RobotClient.cpp
+
+    ui/mainWidget.ui include/mainWidget.h src/mainWidget.cpp
+    res.qrc
 )
 
 target_include_directories(CollectingRobotControlPanel
