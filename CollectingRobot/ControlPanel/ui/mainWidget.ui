@@ -36,14 +36,14 @@
 	border: none;
 }
 
-QPushButton {	border-image: url(:/folder/res/background/button/button.png) 9 9 9 9 stretch stretch;
+QPushButton {	border-image: url(:/folder/res/background/button/button.png) 9 9 9 9 repeat repeat;
 	border-width: 9px;
 	font-size: 12pt;
 	color: #FFFFFF;
 }
 
 QPushButton::hover {
-	border-image: url(:/folder/res/background/button/button_hover.png) 9 9 9 9 stretch stretch;
+	border-image: url(:/folder/res/background/button/button_hover.png) 9 9 9 9 repeat repeat;
 }
 
 QSlider {
@@ -53,7 +53,7 @@ QSlider {
 
 QSlider::groove {
 	height: 40px;
-    border-image: url(:/folder/res/background/button/groove.png) 3 3 3 3 stretch stretch;
+    border-image: url(:/folder/res/background/button/groove.png) 1 1 1 1 repeat repeat;
 	border-width: 3px
 }
 
@@ -61,12 +61,12 @@ QSlider::handle {
 	width: 4px;
 	height: 40px;
 	margin: -3px -3px;
-	border-image: url(:/folder/res/background/button/button.png) 9 9 9 9 stretch stretch;
+	border-image: url(:/folder/res/background/button/button.png) 9 9 9 9 repeat repeat;
 	border-width: 9px;
 }
 
 QSlider[hovered=&quot;true&quot;]::handle {
-	border-image: url(:/folder/res/background/button/button_hover.png) 9 9 9 9 stretch stretch;
+	border-image: url(:/folder/res/background/button/button_hover.png) 9 9 9 9 repeat repeat;
 }
 
 QLabel {
