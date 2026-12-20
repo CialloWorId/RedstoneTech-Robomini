@@ -2,6 +2,7 @@
 
 对应机甲杯算法考核的 **任务 1 / 2 / 3**，并为 **任务 4**（仿真部署击打）提供速度前馈与提前量。
 **完整操作教程见 [TUTORIAL_CPP.md](TUTORIAL_CPP.md)**（逐窗口、逐命令）。
+演示视频：【机甲杯task_evidence-哔哩哔哩】 https://b23.tv/GBepgBD
 
 ---
 
